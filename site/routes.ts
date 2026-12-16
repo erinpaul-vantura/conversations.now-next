@@ -1,26 +1,23 @@
 // Address-bar routing for the single persistent app. Navigation is the History API,
 // not the Next router: panels open over the directory without remounting anything.
-import { bookingId } from './content';
+import { bookingId, clients, clientAt, clientById, clientPath, defaultClientId } from './clients';
 
 // `/` is the booking chat. The directory lives at `/directory`; `/?view=all` still resolves there.
-const root = '/live-wide', directory = '/directory', directoryAlias = '/';
+const root = clientPath(defaultClientId), directory = '/directory', directoryAlias = '/';
 const agentViews: Record<string, string> = { about: 'about', terms: 'terms', privacy: 'privacy', contact: 'support' };
 const legacyPages = ['order', 'assessment'];
 const siteViews: Record<string, string> = { about: 'about', terms: 'terms', privacy: 'privacy', contact: 'help' };
 const reverse = (views: Record<string, string>, view: string) => Object.keys(views).find(key => views[key] === view);
 
-export const directRoutes = [
-  directoryAlias, directory, root + '/messages',
-  ...Object.keys(agentViews).map(view => root + '/' + view),
-  ...Object.keys(siteViews).map(view => '/' + view),
+// Next and browser navigation share this allowlist.
+export const appRoutes = [
+  directory, ...Object.keys(siteViews).map(view => '/' + view),
+  ...clients.flatMap(({ id }) => id === bookingId ? [directoryAlias] : [
+    clientPath(id), ...['messages', ...Object.keys(agentViews)].map(view => clientPath(id) + '/' + view),
+  ]),
 ];
 
-/** Every path the app serves; anything else is a real 404. */
-export const appRoutes = [root, ...directRoutes];
-
 export const bookingUrl = 'https://cal.com/om-mistry-wri7fg/conversations.now';
-export const isLiveWidePath = (path: string) => path === root || path.startsWith(root + '/');
-
 type Context = {
   selId?: string | null;
   dirView?: boolean;
@@ -39,18 +36,18 @@ export function resolveInitialRoute(path: string): RoutePanel | null {
   path = path.replace(/\/$/, '') || '/';
   if (path === directory) return { selId: null, dirView: true };
   if (path === directoryAlias) return { selId: bookingId, dirView: false };
-  if (path === root + '/messages') return { handoff: 'live-wide' };
   const pieces = path.split('/').slice(1);
-  if (pieces.length === 2 && pieces[0] === 'live-wide' && Object.hasOwn(agentViews, pieces[1])) {
-    return { cPanel: { id: 'live-wide', view: agentViews[pieces[1]] } };
+  const client = clientAt(path);
+  if (client && client.id !== bookingId && pieces.length === 2) {
+    if (pieces[1] === 'messages') return { handoff: client.id };
+    if (Object.hasOwn(agentViews, pieces[1])) return { cPanel: { id: client.id, view: agentViews[pieces[1]] } };
   }
   if (pieces.length === 1 && Object.hasOwn(siteViews, pieces[0])) return { infoPage: siteViews[pieces[0]] };
   return null;
 }
 
 export const routeTouchIcon = (path: string) =>
-  path === directoryAlias ? '/booking-chat/apple-touch-mascot-light-v2.png'
-    : isLiveWidePath(path) ? '/apple-touch-icon.png' : '/assets/now-apple-touch-icon.png';
+  clientAt(path)?.touchIcon ?? '/assets/now-apple-touch-icon.png';
 
 export function createBrowserRoutes(browser: Window) {
   const key = 'conversationsNowRoute';
@@ -82,7 +79,7 @@ export function createBrowserRoutes(browser: Window) {
     if ((path === root || path === directory || path === directoryAlias) && q.get('briefing') === 'live-wide') {
       if (q.get('handoff') === '1') panel = resolveInitialRoute(root + '/messages');
       else if (legacyPages.includes(q.get('page') ?? '')) panel = { cPanel: { id: 'live-wide', view: 'p:' + q.get('page') } };
-      else panel = null;
+      else panel = { selId: defaultClientId };
     }
     if ((path === directoryAlias && q.get('view') === 'all') || (!panel && path === root && q.get('view') === 'all')) {
       url = href(url, directory, true);
@@ -95,7 +92,8 @@ export function createBrowserRoutes(browser: Window) {
     const entry: Entry | undefined = state[key];
     const context = entry && entry.href === url.href ? entry.context : null;
     const dirView = context?.dirView ?? (q.get('view') === 'all');
-    const selId = panel?.cPanel || panel?.handoff ? 'live-wide' : context ? context.selId : state.vtDir ? null : 'live-wide';
+    const selId = panel?.cPanel?.id ?? panel?.handoff ?? clientAt(path)?.id ??
+      (context ? context.selId : state.vtDir ? null : defaultClientId);
     const draftKey = panel?.handoff && context?.handoff?.draftKey;
     const hoPhrase = draftKey ? drafts.get(draftKey) ?? null : null;
     return { selId, dirView, infoPage: null, cPanel: null, handoff: null, hoPhrase, hoIn: false, ...panel };
@@ -119,11 +117,11 @@ export function createBrowserRoutes(browser: Window) {
   const isDirectory = () => pathOf(current().pathname) === directory;
   const shouldPlayBoot = () => {
     const url = current(), path = pathOf(url.pathname);
-    return (path === directoryAlias && url.searchParams.get('view') !== 'all') || isLiveWidePath(path) ||
+    return (path === directoryAlias && url.searchParams.get('view') !== 'all') || (path !== directoryAlias && !!clientAt(path)) ||
       ((path === directory || path === directoryAlias) && url.searchParams.get('briefing') === 'live-wide');
   };
-  const enterConversation = (desktop: boolean, id = 'live-wide') => {
-    const destination = id === bookingId ? directoryAlias : root;
+  const enterConversation = (desktop: boolean, id: string) => {
+    const destination = clientPath(id);
     if (desktop && isDirectory()) {
       // Leave the previous external history entry alone. On desktop the list
       // becomes the chat sidebar, so do not keep a full-screen list step.
@@ -142,7 +140,7 @@ export function createBrowserRoutes(browser: Window) {
       return true;
     }
     // Closing a cold link replaces its own entry instead of traversing out of the app.
-    const target = href(url, root);
+    const target = href(url, clientPath(clientAt(url.pathname)?.id ?? defaultClientId));
     if (target.href !== url.href) browser.history.replaceState(null, '', target.href);
     return false;
   };
@@ -155,19 +153,20 @@ export function createBrowserRoutes(browser: Window) {
         if (/^utm_(source|medium|campaign|term|content|id)$/.test(name)) next.searchParams.append(name, value);
       browser.location.assign(next.href);
     },
-    root, directory, isDirectory, enterConversation, shouldPlayBoot,
+    directory, isDirectory, enterConversation, shouldPlayBoot,
     touchIcon: () => routeTouchIcon(current().pathname),
     parentIs: (path: string) => { const e = entryOf(); return e?.href === current().href && !!e.parent && pathOf(new URL(e.parent).pathname) === path; },
     platform: (view: string) => { const k = reverse(siteViews, view); return k ? '/' + k : null; },
     companion: (id: string, view: string) => {
-      if (id !== 'live-wide') return null;
-      if (view === 'messages') return root + '/messages';
+      if (id === bookingId || !clientById(id)) return null;
+      const base = clientPath(id);
+      if (view === 'messages') return base + '/messages';
       const k = reverse(agentViews, view);
-      return k ? root + '/' + k : null;
+      return k ? base + '/' + k : null;
     },
     canonical: () => {
       const path = pathOf(current().pathname);
-      return directRoutes.includes(path) ? path : root;
+      return appRoutes.includes(path) ? path : root;
     },
   };
 }

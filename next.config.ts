@@ -1,3 +1,4 @@
+import { clients, bookingId } from './site/clients';
 import type { NextConfig } from 'next';
 import { bookingUrl } from './site/routes';
 
@@ -27,8 +28,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      { source: '/live-wide/assets/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
-      { source: '/live-wide/content-livewide.json', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
+      ...clients.filter(c => c.id !== bookingId).map(c => ({
+        source: c.content.slice(0, c.content.lastIndexOf('/')) + '/assets/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      })),
+      ...['/platform.json', ...clients.map(c => c.content)].map(source => ({
+        source, headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      })),
       { source: '/booking-chat/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }] },
     ];
   },

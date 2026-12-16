@@ -4,7 +4,8 @@ import { createBrowserRoutes } from './routes';
 import { initialState, type State } from './state';
 import { article } from './information/articleData';
 import { syncHead } from './shell/head';
-import { bookingId, loadContent, wallpaperStyle } from './content';
+import { clientById } from './clients';
+import { loadContent, wallpaperStyle } from './content';
 import { fitBubbles } from './conversation/bubbles';
 import { Playback } from './conversation/playback';
 import { Cards } from './conversation/cards';
@@ -205,7 +206,7 @@ export class Controller {
       frame: {
         ...frame, desktop, theme, showingList: this.showingList, wx: wallpaperStyle(entry), convTheme: wallpaper ? 'wallx' : theme,
         dirReveal: this.boot.dirRevealPhase(), finishDirReveal: this.boot.finishDirReveal,
-        bootShow: !this.state.bootDone, bootBg: selId === bookingId ? '#0B1A3A' : '#2A1812', bootOp: this.state.bootOut ? 0 : 1, bootPe: this.state.bootOut ? 'none' : 'auto',
+        bootShow: !this.state.bootDone, bootBg: clientById(selId)?.color ?? '#FFFFFF', bootOp: this.state.bootOut ? 0 : 1, bootPe: this.state.bootOut ? 'none' : 'auto',
         bootTrans: this.reducedMotion() ? 'opacity .2s ease' : 'opacity .45s ease', dMainRef: this.navigation.dMainRef,
       },
       directory, sidebar: { ...sidebar.panel, listMask },

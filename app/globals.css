@@ -1,10 +1,10 @@
 html,
-body { margin: 0; background: #2a1812; height: 100%; }
+body { margin: 0; background: var(--vt-client-bg, #2a1812); height: 100%; }
 :root[data-vt-platform-shell] { color-scheme: light; --vt-home-boot-bg: #ffffff; }
 :root[data-vt-platform-shell][data-vt-boot-dark] { color-scheme: dark; --vt-home-boot-bg: #1e1e1e; }
 :root[data-vt-platform-shell],
 :root[data-vt-platform-shell] body { background: var(--vt-home-boot-bg); }
-:root[data-vt-booking-shell] body { background: #0b1a3a; }
+:root[data-vt-booking-shell] body { background: var(--vt-client-bg, #0b1a3a); }
 #app,
 #app > div { height: 100%; }
 

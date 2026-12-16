@@ -1,7 +1,6 @@
 import type { Controller } from '../controller';
 import { createRef } from 'react';
 import type { State } from '../state';
-import { bookingId } from '../content';
 
 export class Navigation {
   constructor(private readonly app: Controller) {}
@@ -110,7 +109,7 @@ export class Navigation {
     const router = this.app.routes,
       desktop = this.app.layout() === 'desktop';
     const fromDesktopDirectory = desktop && router.isDirectory();
-    if (id === 'live-wide' || id === bookingId) router.enterConversation(desktop, id);
+    router.enterConversation(desktop, id);
     this.app.setState({
       ...(fromDesktopDirectory ? { sideHidden: true } : {}), selId: id, dirView: false, dirIntro: false, infoPage: null, cPanel: null,
       handoff: null, cardIdx: 0, menu: null,

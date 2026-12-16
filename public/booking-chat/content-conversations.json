@@ -1,5 +1,7 @@
 {
   "entry": {
+    "id": "conversations-now",
+    "category": "health",
     "title": "conversations.now",
     "displayName": "conversations.now",
     "publisher": "conversations.now",
@@ -154,16 +156,7 @@
       "brand": "conversations.now"
     }
   },
-  "remove": ["creator", "messaging", "latest", "briefing", "preBriefing", "preCarousel", "prompts", "startText", "tree", "welcome", "replies", "previewKey"],
   "icons": {
     "conversations-now": { "initials": "CN", "tone": "blue", "src": "assets/icons/conversations-now.png" }
-  },
-  "booking": {
-    "url": "https://cal.com/om-mistry-wri7fg/conversations.now",
-    "host": "the conversations.now team",
-    "hostTitle": "",
-    "hostInitials": "CN",
-    "hostPhoto": "assets/people/om.jpg",
-    "embed": true
   }
 }

@@ -1,5 +1,5 @@
 import type { Controller } from '../controller';
-import type { Entry } from '../content';
+import type { Card, Entry } from '../content';
 import { deck } from './deck';
 
 export class Cards {
@@ -15,7 +15,7 @@ export class Cards {
   private swiped = false;
   private cardW = 0;
   cardCount = 0;
-  private currentDeck?: Entry['briefing'];
+  private currentDeck?: Card;
   private wheelDelta = 0;
   private wheelTimer?: number;
   private flyTimer?: number;
@@ -101,7 +101,8 @@ export class Cards {
     }
   }
   view(e: Entry, activeCard: string | undefined, layout: string) {
-    const br = activeCard ? e.flow.cards[activeCard] : e.briefing,
+    const key = activeCard ?? e.flow.preloadCard;
+    const br = key ? e.flow.cards?.[key] : undefined,
       count = br?.count ?? 0;
     const touch = layout !== 'desktop' || window.matchMedia('(hover: none)').matches;
     const navOn = touch || this.app.state.navVis;
@@ -110,7 +111,7 @@ export class Cards {
     const ci = Math.min(this.app.state.cardIdx, Math.max(0, count - 1));
     this.cardCount = count;
     this.currentDeck = br;
-    const altAt = (i: number) => (br.alts && br.alts[i]) || `Card ${i + 1} of ${count}. Text description not added yet.`;
+    const altAt = (i: number) => br?.alts?.[i] || `Card ${i + 1} of ${count}. Text description not added yet.`;
     return {
       lockOn:
         !!(activeCard && br && br.preview != null && ci >= br.preview) &&
@@ -118,7 +119,7 @@ export class Cards {
         !this.app.state.fly,
       lockText: (br && br.lockText) || '',
       cardPosLabel: 'Card ' + (ci + 1) + ' of ' + count,
-      cardOpenLabel: br ? `Card ${ci + 1} of ${count}: ${altAt(ci)} ${br.agents ? 'Open preview.' : 'Continue in Messages.'}` : '',
+      cardOpenLabel: br ? `Card ${ci + 1} of ${count}: ${altAt(ci)} Continue in Messages.` : '',
       navOn,
       controls: [
         { label: 'Previous card', side: 'left', disabled: ci === 0, move: () => this.stepCard(-1, count) },
@@ -145,10 +146,6 @@ export class Cards {
       openCard: () => {
         if (this.swiped) {
           this.swiped = false;
-          return;
-        }
-        if (br && br.agents && br.agents[ci]) {
-          this.app.navigation.open(br.agents[ci]);
           return;
         }
         this.app.messages.start(e);

@@ -28,7 +28,7 @@ export function walkFlow(e: Entry, path: (number | string)[]) {
     node = branch;
     if (!jump || !step.startsWith('S')) messages.push({ text: branch.label, out: true, reaction: branch.react });
     for (const text of branch.reply) messages.push({ text });
-    if (branch.card) messages.push({ card: branch.card, text: '' });
+    if (branch.card && e.flow.cards?.[branch.card]) messages.push({ card: branch.card, text: '' });
     for (const text of branch.after ?? []) messages.push({ text });
     options = branch.options ?? [];
   }
@@ -75,7 +75,7 @@ export function transcript(app: Controller, e: Entry) {
     const style = shape(i, out, !!r);
     const imgStyle: CSSProperties = {
       display: 'block', width: '148px', aspectRatio: '3 / 4', borderRadius: '16px', backgroundColor: 'var(--img)',
-      backgroundImage: card ? 'url("' + e.flow.cards[card].pattern.replace('{n}', '01') + '")' : 'none', backgroundSize: 'cover',
+      backgroundImage: card && e.flow.cards?.[card] ? 'url("' + e.flow.cards[card].pattern.replace('{n}', '01') + '")' : 'none', backgroundSize: 'cover',
       backgroundPosition: 'center', boxShadow: '0 2px 10px rgba(0,0,0,0.18)',
     };
     if (card) {

@@ -1,3 +1,4 @@
+import { clientPath } from '../clients';
 import type { Controller } from '../controller';
 import { bookingId, iconUrl, splitTitle, type Entry, type Content } from '../content';
 import type { SidebarModel } from '../directory/sidebarMotion';
@@ -21,7 +22,7 @@ export class ConversationView {
       menuLabel: e.title + ' options',
       shareLabel: this.app.state.copied === e.id ? 'Link copied' : 'Share',
       share: async () => {
-        const url = location.origin + (e.id === bookingId ? '/' : '/live-wide'),
+        const url = location.origin + clientPath(e.id),
           data = { title: e.title, text: `${e.title} on conversations.now`, url };
         if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
           try {

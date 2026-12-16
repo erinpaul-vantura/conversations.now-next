@@ -4,7 +4,11 @@ Run from this directory with Node 20+ and the matching Vite build. The December 
 production reference is `handoff/current-production-2026-12-14` at `436121f`.
 Use LF line endings for the Vite build so its route generator recognizes the
 HTML templates. Run its `npm run check` before comparing. Use matching messaging
-settings in both builds.
+settings in both builds. The QR test requires a verified local build. For Next,
+set `$env:NEXT_PUBLIC_LIVE_WIDE_MESSAGING = 'verified'` only in the test build shell.
+The QR test intercepts requests locally and does not send a message.
+For a software-rendered Chromium comparison set `$env:SOFTWARE_RENDERING = '1'`
+for both captures. Keep the same browser flags on both sides.
 
 ```powershell
 npm ci

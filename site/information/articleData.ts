@@ -32,7 +32,6 @@ export function article(app: Controller) {
     draft = '',
     doc: Draft | undefined;
   const coLinks: { label: string; bt: string; open: () => void }[] = [];
-  const vars: Record<string, string> = {};
   if (infoPage) {
     doc = pf?.drafts[view];
     draft = pf?.draftLabel || '';
@@ -54,26 +53,12 @@ export function article(app: Controller) {
     }
     if (doc?.title) paras.push(doc.title);
   } else if (entry && !isEntry) {
-    const co = entry.companion,
-      name = entry.title,
-      brand = co.brand || entry.publisher || name;
-    doc = co.drafts?.[view] || pf?.agentTemplates[view];
-    draft = co.draftLabel || '';
-    Object.assign(vars, { Agent: name, Creator: brand, CreatorShort: brand, Operator: pf?.operator || 'Vantura Inc.' }, co.vars);
-    applies = view === 'support' ? 'For ' + name : 'Applies to ' + name;
+    doc = entry.companion?.drafts?.[view];
+    draft = entry.companion?.draftLabel || '';
+    title = doc?.title || title;
+    applies = view === 'support' ? 'For ' + entry.title : 'Applies to ' + entry.title;
     if (view === 'about') {
-      title = 'About this companion';
-      applies = name;
-      rows.push({ label: 'Purpose', value: co.purpose || entry.description }, { label: 'Brand', value: brand });
-      if (co.operator) rows.push({ label: 'Operated by', value: co.operator, href: co.operatorUrl || pf?.operatorUrl });
-      paras.push(
-        co.automatedNote ||
-          name +
-            ' is an automated companion. Replies are generated automatically, so this isn’t a personal conversation with ' +
-            brand +
-            '.',
-      );
-      if (co.scope) paras.push(co.scope);
+      applies = entry.title;
       for (const key of ['terms', 'privacy', 'support'])
         coLinks.push({
           label: titles[key], bt: coLinks.length ? '0.5px solid var(--line)' : 'none', open: () => app.navigation.openCompanion(entry.id, key),
@@ -82,12 +67,11 @@ export function article(app: Controller) {
   }
   rows.push(...(doc?.meta ?? []));
   paras.push(...(doc?.intro ?? []));
-  const fill = (s: string) => s.replace(/\{(\w+)\}/g, (match, k) => vars[k] ?? match);
-  const paragraphs = (a: string[]) => a.map(x => ({ segs: segments(fill(x)) }));
+  const paragraphs = (a: string[]) => a.map(x => ({ segs: segments(x) }));
   return {
     title, applies, draft, flags, links, coLinks, isEntry,
-    rows: rows.map(r => ({ ...r, value: fill(r.value), href: r.href || '', segs: r.href ? [] : segments(fill(r.value)) })),
+    rows: rows.map(r => ({ ...r, href: r.href || '', segs: r.href ? [] : segments(r.value) })),
     paras: paragraphs(paras),
-    sections: (doc?.sections ?? []).map(s => ({ h: fill(s.h || ''), p: paragraphs(s.p ?? []) })),
+    sections: (doc?.sections ?? []).map(s => ({ h: s.h || '', p: paragraphs(s.p ?? []) })),
   };
 }

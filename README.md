@@ -10,17 +10,35 @@ npm run lint
 ```
 
 ## Layout
-- `app/[[...path]]/page.tsx` lists the 12 supported routes and gives each its cold-load metadata. Any other path is a real 404.
-- `app/layout.tsx` holds the persistent app shell and a pre-paint script that chooses the navy booking canvas (`/`), the white platform canvas or the brown Live Wide canvas.
+- `app/[[...path]]/page.tsx` generates the supported routes from the client table and platform pages and gives each its cold-load metadata. Any other path is a real 404.
+- `app/layout.tsx` holds the persistent app shell and a pre-paint script that chooses the navy booking canvas (`/`), the white platform canvas or the selected client’s canvas.
 - `app/globals.css` holds the theme tokens, keyframes and hover/focus rules.
 - `site/controller.ts` is the single state owner. Feature modules in `site/*/` take the owner and own their own timers and observers. Components receive typed props from those modules.
 - `site/routes.ts` handles address-bar routing. In-app navigation uses the History API directly, so panels open without remounting the app or restarting animations.
-- `public/booking-chat/` holds the booking chat shown at `/` (merged in by `site/content.ts`); booking actions open Cal.com.
-- `public/live-wide/content-livewide.json` holds copy, conversation flow, messaging and policies. `public/live-wide/assets/` holds the art. Use new filenames when replacing images, because assets are cached as immutable.
-- `next.config.ts` holds the redirects, the Live Wide assessment backend proxy, and cache headers.
+- `site/clients.ts` supplies the client IDs, metadata, preloads, startup colors and messaging settings. The booking ID owns `/` and opens Cal.com. Live Wide remains the default for legacy links.
+- `public/platform.json` holds the platform’s own pages, categories and featured IDs. Each client's own JSON supplies its entry, icons and optional mobile copy overrides.
+- `next.config.ts` holds redirects, the Live Wide assessment proxy and cache rules.
+
+## Add a standard client
+
+1. Add `public/<id>/content.json` and `public/<id>/assets/`. Follow the `entry`, `icons` and optional `mobileCopy` structure in `public/live-wide/content-livewide.json`. Match `entry.id` to the slug, choose an existing category, and provide the icon identified by `entry.iconKey`. Paths starting with `assets/` resolve relative to that JSON file. Use new filenames when replacing immutable assets.
+2. Add one row to `clients` in `site/clients.ts`. Use absolute site paths for the content file and images. Keep published IDs stable for bookmarks and saved conversations. Unfeatured entries appear automatically. Edit the platform file only to feature an entry or define a new category.
+3. Run `npm run build`. Its prebuild check validates client pages, assets, deck references and routes. Verify the directory, `/<id>`, and its About, Terms, Privacy, Contact and Messages pages. Check sharing and closing a direct link. Rebuild for each new slug since Next generates the routes at build time.
+
+### Client content
+
+Each standard client supplies four complete documents in `entry.companion.drafts`. The keys are `about`, `terms`, `privacy` and `support` (served at `/contact` under the client slug). Use the client’s own wording. The shared article renderer handles the layout, Back button and navigation links. For example, a privacy document can contain just one paragraph.
+
+```json
+{ "title": "Studio privacy", "intro": ["We use your email to send your studio reservation."] }
+```
+
+Optional `meta` rows use `label`, `value` and optional `href`. Each optional `sections` item has a heading `h` and paragraphs `p`. No template variables or prescribed policy sections are needed. The check verifies structure and placeholders, not legal accuracy.
+
+For text-only conversations omit `flow.cards`, `flow.preloadCard` and branch `card` fields. To use a carousel, define a named deck in `flow.cards` and reference its key in a branch’s `card`. Set `flow.preloadCard` to a deck key to load that deck before the branch is selected. Booking uses the single Cal.com URL in `site/routes.ts`.
 
 ## Visual parity
 `parity/` compares this app with the original site screenshot-by-screenshot and by animation trace. It covers all routes at 390, 820 and 1440 widths, light and dark, with and without reduced motion, in Chromium and WebKit, plus the main interactions. See `parity/README.md`. Run it after any UI change that is meant to look the same.
 
 ## Messaging launch
-Messaging is off unless the build sets `NEXT_PUBLIC_LIVE_WIDE_MESSAGING=verified`. Set this in Vercel for Production before switching over. The Vite site's `VITE_LIVE_WIDE_MESSAGING` is not read. To enable it, set `entries[0].messaging.destination` (E.164) and `verified: true` in the content file. Fictional 555-01xx numbers are always rejected. Check iOS/Android prefill and the desktop QR code on real devices before launch.
+Messaging defaults to off per client. Live Wide requires `NEXT_PUBLIC_LIVE_WIDE_MESSAGING=verified`. Set this in Vercel for Production before switching over. The Vite site's `VITE_LIVE_WIDE_MESSAGING` is not read. To enable it, set `entry.messaging.destination` (E.164) and `entry.messaging.verified: true` in the content file. For another client, use its own explicit public build flag in `messagingEnabled`. Fictional 555-01xx numbers are always rejected. Check iOS/Android prefill and the desktop QR code on real devices before launch.

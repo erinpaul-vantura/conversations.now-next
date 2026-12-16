@@ -1,21 +1,29 @@
 import type { Metadata, Viewport } from 'next';
-import { isLiveWidePath, routeTouchIcon } from './routes';
+import { clientAt, clientById, defaultClientId } from './clients';
+import { routeTouchIcon } from './routes';
 
 // Cold-load head tags per route. In-app navigation updates title/icons/canonical live.
 export const origin = 'https://www.conversations.now';
-export const ogImage = origin + '/live-wide/og.jpg';
-export const bookingImage = origin + '/booking-chat/og.jpg';
-export const liveWideDescription = 'Weekly practices based on Dr. Kavin Mistry’s educational work, in Messages.';
-export const bookingDescription = 'Put your brand in iMessage. Book a call with the conversations.now team.';
 export const homeDescription = 'Explore conversations from creators and brands. Find Live Wide, a brain health companion in Messages.';
 
+export function headFor(path: string, initial = false) {
+  const client = clientAt(path);
+  // Keep the original static share preview on platform articles. Once hydrated,
+  // platform pages use the short site description and no client image.
+  const preview = client ?? (initial && path !== '/directory' ? clientById(defaultClientId) : undefined);
+  const title = client && path !== '/' ? client.title + ' · conversations.now' : 'conversations.now';
+  return {
+    title,
+    shareTitle: path === '/' ? 'Put your brand in iMessage' : title,
+    description: preview?.description ?? (initial && path === '/directory' ? homeDescription : 'Explore conversations from creators and brands.'),
+    image: preview ? origin + preview.image : null,
+    icon: client?.icon ?? '/assets/now-favicon.png',
+  };
+}
+
 export function routeMetadata(path: string): Metadata {
-  const liveWide = isLiveWidePath(path), booking = path === '/', directory = path === '/directory';
-  const title = liveWide ? 'Live Wide · conversations.now' : 'conversations.now';
-  const shareTitle = booking ? 'Put your brand in iMessage' : title;
-  const description = booking ? bookingDescription : directory ? homeDescription : liveWideDescription;
-  const images = directory ? undefined : [{ url: booking ? bookingImage : ogImage, width: 1200, height: 630 }];
-  const icon = liveWide ? '/live-wide/assets/icons/live-wide.png' : booking ? '/booking-chat/assets/mascot-favicon.png' : '/assets/now-favicon.png';
+  const { title, shareTitle, description, image, icon } = headFor(path, true);
+  const images = image ? [{ url: image, width: 1200, height: 630 }] : undefined;
   return {
     title,
     description,
@@ -27,11 +35,11 @@ export function routeMetadata(path: string): Metadata {
 }
 
 export function routeViewport(path: string): Viewport {
-  const liveWide = isLiveWidePath(path), booking = path === '/';
+  const client = clientAt(path);
   return {
     width: 'device-width',
     initialScale: 1,
-    themeColor: booking ? '#0B1A3A' : liveWide ? '#2A1812' : '#FFFFFF',
-    colorScheme: liveWide || booking ? 'light dark' : 'light',
+    themeColor: client?.color ?? '#FFFFFF',
+    colorScheme: client ? 'light dark' : 'light',
   };
 }

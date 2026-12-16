@@ -1,0 +1,341 @@
+{
+  "platform": {
+    "name": "conversations.now",
+    "operator": "Vantura Inc.",
+    "support": {
+      "label": "Support · support@vantura.ai",
+      "href": "mailto:support@vantura.ai"
+    },
+    "privacyRequests": {
+      "label": "Privacy · privacy@vantura.ai",
+      "href": "mailto:privacy@vantura.ai"
+    },
+    "policies": {
+      "terms": {
+        "title": "Terms of Use",
+        "url": null
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "url": null
+      }
+    },
+    "tagline": "Text the creators and brands you learn from.",
+    "draftLabel": "",
+    "drafts": {
+      "about": {
+        "meta": [],
+        "intro": [
+          "Text the creators and brands you learn from."
+        ],
+        "sections": [
+          {
+            "h": "",
+            "p": [
+              "conversations.now is a home for conversations built around the work of creators, publications and brands. Pick one, start a text in Messages, and get ideas you can put into practice, one message at a time."
+            ]
+          },
+          {
+            "h": "Why we built it",
+            "p": [
+              "The people we learn from share a lot: books, newsletters, podcasts, programs. Most of it gets read once and forgotten. We built conversations.now so you can talk it through, ask follow-ups and turn an idea into something you actually do."
+            ]
+          },
+          {
+            "h": "How it works",
+            "p": [
+              "Browse by topic or search by name. Each conversation shows what it helps with and a short preview. When you’re ready, tap to start and it opens in Messages. No app to download and no account to create."
+            ]
+          },
+          {
+            "h": "Who’s behind it",
+            "p": [
+              "conversations.now is built and operated by Vantura Inc. Each conversation is created with, or based on the work of, the creator or brand it’s named for. Its About page explains who it’s based on and what it covers."
+            ]
+          },
+          {
+            "h": "Is it a real person?",
+            "p": [
+              "No. Every conversation is automated and uses AI to generate replies. You’re not texting the creator or brand personally, and a reply can be incomplete or mistaken."
+            ]
+          },
+          {
+            "h": "Are my conversations stored?",
+            "p": [
+              "Each conversation stores your messages so it can reply, remember context and run the service. We don’t sell your conversations. Each conversation’s Privacy Policy explains what it collects and how long it’s kept."
+            ]
+          },
+          {
+            "h": "Is there an age requirement?",
+            "p": [
+              "Yes. You must be at least 18 to use conversations on conversations.now."
+            ]
+          },
+          {
+            "h": "How do I stop messages?",
+            "p": [
+              "Reply STOP in any conversation to stop messages from it. Reply HELP for help."
+            ]
+          },
+          {
+            "h": "How do I get in touch?",
+            "p": [
+              "Email support@vantura.ai to reach a member of our team. Include the phone number you text from so we can find your conversation."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "These Terms of Use govern your access to and use of the conversations.now website and related services (the “Service”), operated by Vantura Inc. (“Vantura”, “we”, “us”). By using the Service, you agree to these Terms. If you don’t agree, please don’t use the Service.",
+          "Each conversation listed on conversations.now has its own terms that apply when you text it. Those terms work alongside these."
+        ],
+        "sections": [
+          {
+            "h": "1. Eligibility",
+            "p": [
+              "You must be at least 18 years old to use the Service. By using it, you confirm that you meet this requirement."
+            ]
+          },
+          {
+            "h": "2. Using the Service",
+            "p": [
+              "You can browse conversations, read about each one and view previews. Previews are illustrative samples and aren’t live conversations.",
+              "You agree not to misuse the Service. That includes attempting to access data without authorization, interfering with its security or operation, using bots or scripts to collect information, or misrepresenting your relationship with any person or brand."
+            ]
+          },
+          {
+            "h": "3. Automated conversations",
+            "p": [
+              "Conversations on the Service are automated and use artificial intelligence to generate replies. Replies may be inaccurate, incomplete or out of date. You’re not communicating with the creator or brand personally. Don’t rely on a reply without checking it, and you’re responsible for how you use it."
+            ]
+          },
+          {
+            "h": "4. No professional advice",
+            "p": [
+              "Nothing on the Service is medical, mental health, financial, legal or other professional advice, and it isn’t a substitute for a qualified professional. The Service isn’t an emergency service. If you’re in danger, call 911 or your local emergency number. In the U.S., you can call or text 988 to reach the Suicide & Crisis Lifeline."
+            ]
+          },
+          {
+            "h": "5. Messaging and third-party services",
+            "p": [
+              "Starting a conversation takes you to a messaging app, like Apple Messages, or another service we don’t control. Your use of those services is subject to their own terms and policies. We aren’t responsible for third-party services, their content or their availability."
+            ]
+          },
+          {
+            "h": "6. Creators and brands",
+            "p": [
+              "Creator and brand names, logos and materials belong to their owners and are used with permission or as identification. A listing doesn’t mean a creator or brand endorses anything other than their own conversation."
+            ]
+          },
+          {
+            "h": "7. Intellectual property",
+            "p": [
+              "The Service, including its design, software and content created by us, is owned by Vantura or its licensors and protected by law. We grant you a limited, personal, non-transferable right to use the Service for its intended purpose."
+            ]
+          },
+          {
+            "h": "8. Feedback",
+            "p": [
+              "If you send us ideas or feedback, you let us use them without obligation to you."
+            ]
+          },
+          {
+            "h": "9. Privacy",
+            "p": [
+              "Our Privacy Policy explains how we handle information on the website. Each conversation’s Privacy Policy explains how it handles your messages."
+            ]
+          },
+          {
+            "h": "10. Changes and termination",
+            "p": [
+              "We may change, suspend or discontinue any part of the Service at any time. We may suspend or end your access if you violate these Terms."
+            ]
+          },
+          {
+            "h": "11. Disclaimer of warranties",
+            "p": [
+              "The Service is provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. We don’t warrant that the Service will be uninterrupted, secure or error-free."
+            ]
+          },
+          {
+            "h": "12. Limitation of liability",
+            "p": [
+              "To the fullest extent permitted by law, Vantura and its affiliates won’t be liable for any indirect, incidental, special, consequential or punitive damages, or any loss of profits, data or goodwill, arising from your use of or inability to use the Service, including automated replies."
+            ]
+          },
+          {
+            "h": "13. Indemnification",
+            "p": [
+              "You agree to indemnify and hold harmless Vantura and its affiliates from claims, losses and damages arising from your violation of these Terms or misuse of the Service."
+            ]
+          },
+          {
+            "h": "14. Governing law",
+            "p": [
+              "These Terms are governed by the laws of the State of Delaware, without regard to its conflict-of-law rules. You agree to the exclusive jurisdiction of the state and federal courts located in Delaware for any dispute arising from these Terms."
+            ]
+          },
+          {
+            "h": "15. Severability and entire agreement",
+            "p": [
+              "If any part of these Terms is found unenforceable, the rest stays in effect. These Terms, together with the terms of any conversation you use, are the entire agreement between you and Vantura about the Service."
+            ]
+          },
+          {
+            "h": "16. Changes to these Terms",
+            "p": [
+              "We may update these Terms. Updates will be posted on this page with a new “Last updated” date. Continuing to use the Service after an update means you accept it."
+            ]
+          },
+          {
+            "h": "17. Contact",
+            "p": [
+              "Questions about these Terms? Email support@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "This Privacy Policy explains how Vantura Inc. (“Vantura”, “we”, “us”) collects, uses and shares information when you use the conversations.now website (the “Website”).",
+          "Each conversation you text has its own Privacy Policy that explains how your messages are handled."
+        ],
+        "sections": [
+          {
+            "h": "1. Information we collect",
+            "p": [
+              "Information you give us: if you email us or submit the creator and brand form, we receive what you send, such as your name, email address, brand and the details you share.",
+              "Information collected automatically: like most websites, our hosting and security tools record technical information when you visit, such as IP address, browser type, device type, pages viewed and the time of your visit."
+            ]
+          },
+          {
+            "h": "2. Cookies and local storage",
+            "p": [
+              "The Website stores your display settings, like appearance and text size, in your browser’s local storage so they stay the same next time. You can clear them in your browser settings at any time."
+            ]
+          },
+          {
+            "h": "3. How we use information",
+            "p": [
+              "To operate, maintain and secure the Website. To understand how it’s used and improve it. To respond to your questions and inquiries. To prevent fraud and abuse, and to comply with legal obligations."
+            ]
+          },
+          {
+            "h": "4. How we share information",
+            "p": [
+              "We don’t sell your personal information. We share information only:",
+              "With service providers who host, secure and support the Website on our behalf. If required by law or to protect the rights, property or safety of Vantura, our users or others. In connection with a merger, acquisition, financing or sale of assets. With your consent."
+            ]
+          },
+          {
+            "h": "5. Retention",
+            "p": [
+              "We keep information only as long as needed for the purposes in this policy, including to meet legal obligations, resolve disputes and enforce our agreements. Technical logs are typically kept for shorter periods."
+            ]
+          },
+          {
+            "h": "6. Your rights",
+            "p": [
+              "You can ask to access, correct or delete the personal information we hold about you by emailing privacy@vantura.ai. Depending on where you live, you may have additional rights, such as data portability or the right to opt out of certain processing. We may need to verify your request."
+            ]
+          },
+          {
+            "h": "7. Security",
+            "p": [
+              "We use reasonable technical and organizational measures to protect information. No method of transmission or storage is completely secure, so we can’t guarantee absolute security."
+            ]
+          },
+          {
+            "h": "8. Children",
+            "p": [
+              "The Website isn’t directed to anyone under 18, and we don’t knowingly collect information from children. If you believe a child has given us information, contact us and we’ll delete it."
+            ]
+          },
+          {
+            "h": "9. International users",
+            "p": [
+              "We’re based in the United States. If you use the Website from elsewhere, your information may be processed in the United States, where data protection laws may differ from yours."
+            ]
+          },
+          {
+            "h": "10. Links to other sites",
+            "p": [
+              "The Website links to messaging apps and other services we don’t operate. Their privacy policies apply when you use them."
+            ]
+          },
+          {
+            "h": "11. Changes to this policy",
+            "p": [
+              "We may update this policy. Updates will be posted here with a new “Last updated” date."
+            ]
+          },
+          {
+            "h": "12. Contact",
+            "p": [
+              "Questions about this policy or privacy requests: privacy@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "help": {
+        "intro": [
+          "We’d love to hear from you. For help with a conversation, include the phone number you text from so we can find it."
+        ],
+        "sections": [
+          {
+            "h": "Support",
+            "p": [
+              "Questions, feedback or something not working: support@vantura.ai"
+            ]
+          },
+          {
+            "h": "Privacy",
+            "p": [
+              "Requests to access, correct or delete your information: privacy@vantura.ai"
+            ]
+          },
+          {
+            "h": "Creators and brands",
+            "p": [
+              "Want a conversation of your own? hello@vantura.ai, or use the form on the For creators & brands page."
+            ]
+          }
+        ]
+      },
+      "creators": {
+        "intro": [],
+        "sections": []
+      }
+    },
+    "partnerships": {
+      "label": "Creators & brands · hello@vantura.ai",
+      "href": "mailto:hello@vantura.ai?subject=Creator%20inquiry"
+    },
+    "operatorUrl": "https://vantura.ai"
+  },
+  "categories": [
+    {
+      "id": "health",
+      "name": "Health & Performance",
+      "topic": "health and performance",
+      "short": "Health"
+    }
+  ],
+  "featured": [
+    "conversations-now",
+    "live-wide"
+  ]
+}

@@ -1,3 +1,4 @@
+import { clientById } from '../clients';
 import type { Controller } from '../controller';
 import { createRef } from 'react';
 import { type Entry, type Content, iconUrl, bookingId, wallpaperStyle } from '../content';
@@ -20,7 +21,7 @@ export class Messages {
     // Only a build with the verified flag can launch SMS, as in the handoff. The hostname alone no longer enables it.
     const num = String(m.destination || '');
     const ver = m.verified === true && /^\+[1-9]\d{7,14}$/.test(num) && !/^\+1\d{3}55501\d{2}$/.test(num);
-    const real = process.env.NEXT_PUBLIC_LIVE_WIDE_MESSAGING === 'verified' && ver;
+    const real = clientById(e.id)?.messagingEnabled === true && ver;
     return {
       real,
       number: real ? num : '+12025550100',

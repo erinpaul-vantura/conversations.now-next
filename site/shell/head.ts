@@ -1,5 +1,5 @@
 import type { Routes, State } from '../state';
-import { bookingDescription, bookingImage, liveWideDescription, ogImage, origin } from '../metadata';
+import { headFor, origin } from '../metadata';
 
 function link(rel: string, href: string) {
   const el = document.head.querySelector<HTMLLinkElement>('link[rel="' + rel + '"]');
@@ -29,20 +29,17 @@ function meta(key: string, content: string | null) {
   if (el.content !== content) el.content = content;
 }
 
-// Head tags follow the address, as in the handoff: booking home, Live Wide, or the platform.
+// Head tags follow the address, as in the handoff: booking home, client, or platform.
 export function syncHead(routes: Routes, state: State) {
   link('apple-touch-icon', routes.touchIcon());
   // Like the handoff, the rest waits for content so cold-load tags stay put until the app is ready.
   if (!state.data) return;
   const path = routes.canonical(),
     url = origin + path;
-  const home = path === '/', live = path.startsWith('/live-wide'), site = 'conversations.now';
-  const title = live ? 'Live Wide · ' + site : site;
-  const shareTitle = home ? 'Put your brand in iMessage' : title;
-  const description = home ? bookingDescription : live ? liveWideDescription : 'Explore conversations from creators and brands.';
-  const image = home ? bookingImage : live ? ogImage : null;
+  const { title, shareTitle, description, image, icon: iconUrl } = headFor(path);
   link('canonical', url);
-  const icon = link('icon', live ? '/live-wide/assets/icons/live-wide.png' : home ? '/booking-chat/assets/mascot-favicon.png' : '/assets/now-favicon.png');
+  if (image) link('image_src', image);
+  const icon = link('icon', iconUrl);
   if (icon && icon.id !== 'vt-fav') icon.id = 'vt-fav';
   if (document.title !== title) document.title = title;
   meta('description', description);

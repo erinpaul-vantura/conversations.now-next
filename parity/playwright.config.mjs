@@ -8,7 +8,8 @@ export default defineConfig({
   projects: [
     // Keep paused opacity animations off Chromium's independent compositor clock.
     { name: 'chromium', use: { browserName: 'chromium', launchOptions: {
-      args: ['--disable-threaded-animation', '--disable-partial-raster'],
+      args: ['--disable-threaded-animation', '--disable-partial-raster',
+        ...(process.env.SOFTWARE_RENDERING === '1' ? ['--disable-gpu', '--disable-gpu-compositing'] : [])],
     } } },
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
