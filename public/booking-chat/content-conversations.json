@@ -1,0 +1,169 @@
+{
+  "entry": {
+    "title": "conversations.now",
+    "displayName": "conversations.now",
+    "publisher": "conversations.now",
+    "iconKey": "conversations-now",
+    "description": "Put your brand in iMessage. See what a companion in Messages could do for you, then book a call with our team.",
+    "shortDescription": "Put your brand in iMessage",
+    "notification": "Put your brand in iMessage",
+    "wallpaper": {
+      "src": "assets/backgrounds/conversations-now.jpg",
+      "tint": "rgba(6,14,35,0.26)",
+      "side": "rgba(8,18,44,0.5)",
+      "react": "rgb(28,62,128)",
+      "toast": "rgb(10,24,56)",
+      "menu": "rgba(10,22,52,0.92)"
+    },
+    "flow": {
+      "opener": [
+        "Hey, welcome to conversations.now!",
+        "We put brands in iMessage. People text you, and a companion that sounds like you texts back",
+        "Where do you want to start?"
+      ],
+      "cards": {},
+      "branches": [
+        {
+          "key": "how",
+          "label": "How’s it work?",
+          "reply": [
+            "People text a number, like they’d text a friend. No app to download",
+            "A companion built on your content texts back in your voice",
+            "What do you want to know?"
+          ],
+          "options": [
+            {
+              "label": "Will it sound like me?",
+              "react": "heart",
+              "reply": [
+                "That’s the whole point. We shape it around your content and the way you talk to your audience",
+                "You review sample conversations, and nothing goes live until you approve it"
+              ]
+            },
+            {
+              "label": "What does it cover?",
+              "reply": [
+                "You decide what it talks about, what it won’t, and how it introduces itself"
+              ]
+            },
+            {
+              "label": "Who builds it?",
+              "reply": [
+                "We do",
+                "Setup, testing and launch, with ongoing support and updates"
+              ]
+            }
+          ],
+          "final": "Book a call"
+        },
+        {
+          "key": "what",
+          "label": "What can it do?",
+          "reply": [
+            "A lot of what you already do by hand, right in the thread",
+            "What matters most to you?"
+          ],
+          "options": [
+            {
+              "label": "Share my content",
+              "reply": [
+                "People who opt in get your new videos, posts and drops the moment they’re out",
+                "Everyone else just texts when they want to. Nobody gets updates they didn’t ask for"
+              ]
+            },
+            {
+              "label": "Answer questions",
+              "reply": [
+                "It answers the questions you get again and again, any time of day, in your voice"
+              ]
+            },
+            {
+              "label": "Sell products",
+              "reply": [
+                "When it fits the conversation, it points people to the right product and drops the link"
+              ]
+            },
+            {
+              "label": "Bring people back",
+              "reply": [
+                "It gives people a reason to come back: a thread where they can ask, browse and hear what’s new"
+              ]
+            }
+          ],
+          "final": "Book a call"
+        },
+        {
+          "key": "fit",
+          "label": "Is it for me?",
+          "reply": [
+            "Probably, if people already want to hear from you",
+            "Where do they hear from you now?"
+          ],
+          "options": [
+            {
+              "label": "Newsletter",
+              "react": "heart",
+              "reply": [
+                "Then your readers already show up every week",
+                "A companion lets them reply, ask follow-ups and find past issues, right in Messages. Want to sketch one out?"
+              ]
+            },
+            {
+              "label": "Social",
+              "react": "like",
+              "reply": [
+                "So you already get the DMs",
+                "A companion answers the repeat questions in your voice and keeps your best stuff one text away. Worth a quick call?"
+              ]
+            },
+            {
+              "label": "Events",
+              "react": "heart",
+              "reply": [
+                "People meet you once and want more",
+                "A companion keeps it going after the event, with follow-ups, replays and what’s next. Want to plan one for your next event?"
+              ]
+            },
+            {
+              "label": "Community",
+              "react": "like",
+              "reply": [
+                "Then people already come to you with questions",
+                "A companion answers the common ones any time and points people to the right place. Want to map it out together?"
+              ]
+            }
+          ],
+          "final": "Book a call"
+        },
+        {
+          "key": "cost",
+          "label": "What’s it cost?",
+          "reply": [
+            "Depends on what you need, like how many people text it and what it does",
+            "Our team walks you through it on a quick call. Want to grab a time?"
+          ],
+          "final": "Book a call"
+        }
+      ],
+      "cta": "Book a call",
+      "askPlaceholder": "Ask anything",
+      "phraseText": "{text}"
+    },
+    "companion": {
+      "purpose": "Helps you see what a companion in Messages could do for your brand, and book a call with our team.",
+      "brand": "conversations.now"
+    }
+  },
+  "remove": ["creator", "messaging", "latest", "briefing", "preBriefing", "preCarousel", "prompts", "startText", "tree", "welcome", "replies", "previewKey"],
+  "icons": {
+    "conversations-now": { "initials": "CN", "tone": "blue", "src": "assets/icons/conversations-now.png" }
+  },
+  "booking": {
+    "url": "https://cal.com/om-mistry-wri7fg/conversations.now",
+    "host": "the conversations.now team",
+    "hostTitle": "",
+    "hostInitials": "CN",
+    "hostPhoto": "assets/people/om.jpg",
+    "embed": true
+  }
+}

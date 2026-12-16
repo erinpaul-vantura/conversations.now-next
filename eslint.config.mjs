@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored/bridge scripts and the standalone parity harness.
+    "public/**",
+    "parity/**",
   ]),
 ]);
 

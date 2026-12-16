@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve:ref": "node serve-reference.mjs",
+    "capture:ref": "playwright test --grep @ref",
+    "capture:new": "playwright test --grep @new",
+    "compare": "node compare.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "pixelmatch": "7.1.0",
+    "pngjs": "7.0.0"
+  }
+}

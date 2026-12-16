@@ -1,0 +1,1125 @@
+{
+  "version": "2026-10-19",
+  "defaultBriefing": "live-wide",
+  "sampleDisclaimer": "Sample conversation for illustration. Not written by the creator.",
+  "platform": {
+    "name": "conversations.now",
+    "operator": "Vantura Inc.",
+    "support": {
+      "label": "Support · support@vantura.ai",
+      "href": "mailto:support@vantura.ai"
+    },
+    "privacyRequests": {
+      "label": "Privacy · privacy@vantura.ai",
+      "href": "mailto:privacy@vantura.ai"
+    },
+    "policies": {
+      "terms": {
+        "title": "Terms of Use",
+        "url": null
+      },
+      "privacy": {
+        "title": "Privacy Policy",
+        "url": null
+      }
+    },
+    "tagline": "Text the creators and brands you learn from.",
+    "draftLabel": "",
+    "drafts": {
+      "about": {
+        "meta": [],
+        "intro": [
+          "Text the creators and brands you learn from."
+        ],
+        "sections": [
+          {
+            "h": "",
+            "p": [
+              "conversations.now is a home for conversations built around the work of creators, publications and brands. Pick one, start a text in Messages, and get ideas you can put into practice, one message at a time."
+            ]
+          },
+          {
+            "h": "Why we built it",
+            "p": [
+              "The people we learn from share a lot: books, newsletters, podcasts, programs. Most of it gets read once and forgotten. We built conversations.now so you can talk it through, ask follow-ups and turn an idea into something you actually do."
+            ]
+          },
+          {
+            "h": "How it works",
+            "p": [
+              "Browse by topic or search by name. Each conversation shows what it helps with and a short preview. When you’re ready, tap to start and it opens in Messages. No app to download and no account to create."
+            ]
+          },
+          {
+            "h": "Who’s behind it",
+            "p": [
+              "conversations.now is built and operated by Vantura Inc. Each conversation is created with, or based on the work of, the creator or brand it’s named for. Its About page explains who it’s based on and what it covers."
+            ]
+          },
+          {
+            "h": "Is it a real person?",
+            "p": [
+              "No. Every conversation is automated and uses AI to generate replies. You’re not texting the creator or brand personally, and a reply can be incomplete or mistaken."
+            ]
+          },
+          {
+            "h": "Are my conversations stored?",
+            "p": [
+              "Each conversation stores your messages so it can reply, remember context and run the service. We don’t sell your conversations. Each conversation’s Privacy Policy explains what it collects and how long it’s kept."
+            ]
+          },
+          {
+            "h": "Is there an age requirement?",
+            "p": [
+              "Yes. You must be at least 18 to use conversations on conversations.now."
+            ]
+          },
+          {
+            "h": "How do I stop messages?",
+            "p": [
+              "Reply STOP in any conversation to stop messages from it. Reply HELP for help."
+            ]
+          },
+          {
+            "h": "How do I get in touch?",
+            "p": [
+              "Email support@vantura.ai to reach a member of our team. Include the phone number you text from so we can find your conversation."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "These Terms of Use govern your access to and use of the conversations.now website and related services (the “Service”), operated by Vantura Inc. (“Vantura”, “we”, “us”). By using the Service, you agree to these Terms. If you don’t agree, please don’t use the Service.",
+          "Each conversation listed on conversations.now has its own terms that apply when you text it. Those terms work alongside these."
+        ],
+        "sections": [
+          {
+            "h": "1. Eligibility",
+            "p": [
+              "You must be at least 18 years old to use the Service. By using it, you confirm that you meet this requirement."
+            ]
+          },
+          {
+            "h": "2. Using the Service",
+            "p": [
+              "You can browse conversations, read about each one and view previews. Previews are illustrative samples and aren’t live conversations.",
+              "You agree not to misuse the Service. That includes attempting to access data without authorization, interfering with its security or operation, using bots or scripts to collect information, or misrepresenting your relationship with any person or brand."
+            ]
+          },
+          {
+            "h": "3. Automated conversations",
+            "p": [
+              "Conversations on the Service are automated and use artificial intelligence to generate replies. Replies may be inaccurate, incomplete or out of date. You’re not communicating with the creator or brand personally. Don’t rely on a reply without checking it, and you’re responsible for how you use it."
+            ]
+          },
+          {
+            "h": "4. No professional advice",
+            "p": [
+              "Nothing on the Service is medical, mental health, financial, legal or other professional advice, and it isn’t a substitute for a qualified professional. The Service isn’t an emergency service. If you’re in danger, call 911 or your local emergency number. In the U.S., you can call or text 988 to reach the Suicide & Crisis Lifeline."
+            ]
+          },
+          {
+            "h": "5. Messaging and third-party services",
+            "p": [
+              "Starting a conversation takes you to a messaging app, like Apple Messages, or another service we don’t control. Your use of those services is subject to their own terms and policies. We aren’t responsible for third-party services, their content or their availability."
+            ]
+          },
+          {
+            "h": "6. Creators and brands",
+            "p": [
+              "Creator and brand names, logos and materials belong to their owners and are used with permission or as identification. A listing doesn’t mean a creator or brand endorses anything other than their own conversation."
+            ]
+          },
+          {
+            "h": "7. Intellectual property",
+            "p": [
+              "The Service, including its design, software and content created by us, is owned by Vantura or its licensors and protected by law. We grant you a limited, personal, non-transferable right to use the Service for its intended purpose."
+            ]
+          },
+          {
+            "h": "8. Feedback",
+            "p": [
+              "If you send us ideas or feedback, you let us use them without obligation to you."
+            ]
+          },
+          {
+            "h": "9. Privacy",
+            "p": [
+              "Our Privacy Policy explains how we handle information on the website. Each conversation’s Privacy Policy explains how it handles your messages."
+            ]
+          },
+          {
+            "h": "10. Changes and termination",
+            "p": [
+              "We may change, suspend or discontinue any part of the Service at any time. We may suspend or end your access if you violate these Terms."
+            ]
+          },
+          {
+            "h": "11. Disclaimer of warranties",
+            "p": [
+              "The Service is provided “as is” and “as available”, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. We don’t warrant that the Service will be uninterrupted, secure or error-free."
+            ]
+          },
+          {
+            "h": "12. Limitation of liability",
+            "p": [
+              "To the fullest extent permitted by law, Vantura and its affiliates won’t be liable for any indirect, incidental, special, consequential or punitive damages, or any loss of profits, data or goodwill, arising from your use of or inability to use the Service, including automated replies."
+            ]
+          },
+          {
+            "h": "13. Indemnification",
+            "p": [
+              "You agree to indemnify and hold harmless Vantura and its affiliates from claims, losses and damages arising from your violation of these Terms or misuse of the Service."
+            ]
+          },
+          {
+            "h": "14. Governing law",
+            "p": [
+              "These Terms are governed by the laws of the State of Delaware, without regard to its conflict-of-law rules. You agree to the exclusive jurisdiction of the state and federal courts located in Delaware for any dispute arising from these Terms."
+            ]
+          },
+          {
+            "h": "15. Severability and entire agreement",
+            "p": [
+              "If any part of these Terms is found unenforceable, the rest stays in effect. These Terms, together with the terms of any conversation you use, are the entire agreement between you and Vantura about the Service."
+            ]
+          },
+          {
+            "h": "16. Changes to these Terms",
+            "p": [
+              "We may update these Terms. Updates will be posted on this page with a new “Last updated” date. Continuing to use the Service after an update means you accept it."
+            ]
+          },
+          {
+            "h": "17. Contact",
+            "p": [
+              "Questions about these Terms? Email support@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "This Privacy Policy explains how Vantura Inc. (“Vantura”, “we”, “us”) collects, uses and shares information when you use the conversations.now website (the “Website”).",
+          "Each conversation you text has its own Privacy Policy that explains how your messages are handled."
+        ],
+        "sections": [
+          {
+            "h": "1. Information we collect",
+            "p": [
+              "Information you give us: if you email us or submit the creator and brand form, we receive what you send, such as your name, email address, brand and the details you share.",
+              "Information collected automatically: like most websites, our hosting and security tools record technical information when you visit, such as IP address, browser type, device type, pages viewed and the time of your visit."
+            ]
+          },
+          {
+            "h": "2. Cookies and local storage",
+            "p": [
+              "The Website stores your display settings, like appearance and text size, in your browser’s local storage so they stay the same next time. You can clear them in your browser settings at any time."
+            ]
+          },
+          {
+            "h": "3. How we use information",
+            "p": [
+              "To operate, maintain and secure the Website. To understand how it’s used and improve it. To respond to your questions and inquiries. To prevent fraud and abuse, and to comply with legal obligations."
+            ]
+          },
+          {
+            "h": "4. How we share information",
+            "p": [
+              "We don’t sell your personal information. We share information only:",
+              "With service providers who host, secure and support the Website on our behalf. If required by law or to protect the rights, property or safety of Vantura, our users or others. In connection with a merger, acquisition, financing or sale of assets. With your consent."
+            ]
+          },
+          {
+            "h": "5. Retention",
+            "p": [
+              "We keep information only as long as needed for the purposes in this policy, including to meet legal obligations, resolve disputes and enforce our agreements. Technical logs are typically kept for shorter periods."
+            ]
+          },
+          {
+            "h": "6. Your rights",
+            "p": [
+              "You can ask to access, correct or delete the personal information we hold about you by emailing privacy@vantura.ai. Depending on where you live, you may have additional rights, such as data portability or the right to opt out of certain processing. We may need to verify your request."
+            ]
+          },
+          {
+            "h": "7. Security",
+            "p": [
+              "We use reasonable technical and organizational measures to protect information. No method of transmission or storage is completely secure, so we can’t guarantee absolute security."
+            ]
+          },
+          {
+            "h": "8. Children",
+            "p": [
+              "The Website isn’t directed to anyone under 18, and we don’t knowingly collect information from children. If you believe a child has given us information, contact us and we’ll delete it."
+            ]
+          },
+          {
+            "h": "9. International users",
+            "p": [
+              "We’re based in the United States. If you use the Website from elsewhere, your information may be processed in the United States, where data protection laws may differ from yours."
+            ]
+          },
+          {
+            "h": "10. Links to other sites",
+            "p": [
+              "The Website links to messaging apps and other services we don’t operate. Their privacy policies apply when you use them."
+            ]
+          },
+          {
+            "h": "11. Changes to this policy",
+            "p": [
+              "We may update this policy. Updates will be posted here with a new “Last updated” date."
+            ]
+          },
+          {
+            "h": "12. Contact",
+            "p": [
+              "Questions about this policy or privacy requests: privacy@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "help": {
+        "intro": [
+          "We’d love to hear from you. For help with a conversation, include the phone number you text from so we can find it."
+        ],
+        "sections": [
+          {
+            "h": "Support",
+            "p": [
+              "Questions, feedback or something not working: support@vantura.ai"
+            ]
+          },
+          {
+            "h": "Privacy",
+            "p": [
+              "Requests to access, correct or delete your information: privacy@vantura.ai"
+            ]
+          },
+          {
+            "h": "Creators and brands",
+            "p": [
+              "Want a conversation of your own? hello@vantura.ai, or use the form on the For creators & brands page."
+            ]
+          }
+        ]
+      },
+      "creators": {
+        "intro": [],
+        "sections": []
+      }
+    },
+    "partnerships": {
+      "label": "Creators & brands · hello@vantura.ai",
+      "href": "mailto:hello@vantura.ai?subject=Creator%20inquiry"
+    },
+    "agentTemplates": {
+      "about": {
+        "intro": [],
+        "sections": [
+          {
+            "h": "What {Agent} does",
+            "p": [
+              "{Description}"
+            ]
+          },
+          {
+            "h": "How it works",
+            "p": [
+              "{HowItWorks}"
+            ]
+          },
+          {
+            "h": "Is this {CreatorShort}?",
+            "p": [
+              "No. {Agent} is automated and uses AI to generate replies. It’s based on {Creator}’s work, but {CreatorShort} doesn’t personally read or reply to messages."
+            ]
+          },
+          {
+            "h": "Is it free?",
+            "p": [
+              "{Fees}"
+            ]
+          },
+          {
+            "h": "Are my conversations stored?",
+            "p": [
+              "{Agent} stores your messages so it can reply, remember context and run the service. We don’t sell your conversations. The Privacy Policy explains what’s collected and how long it’s kept."
+            ]
+          },
+          {
+            "h": "Crisis support",
+            "p": [
+              "{Agent} isn’t a medical or mental health service and can’t provide emergency help. If you or someone else is in danger, call 911 or your local emergency number. In the U.S., you can call or text 988 to reach the Suicide & Crisis Lifeline."
+            ]
+          },
+          {
+            "h": "How do I stop messages?",
+            "p": [
+              "Reply STOP at any time. To start again, reply START. Reply HELP for help."
+            ]
+          },
+          {
+            "h": "How do I delete my data?",
+            "p": [
+              "Email privacy@vantura.ai from, or with, the phone number you text from. Stopping messages and deleting your data are separate requests."
+            ]
+          }
+        ]
+      },
+      "terms": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "These Terms govern your use of {Agent}, an automated conversation in Messages based on the work of {Creator}. {Agent} is provided by {Operator} (“we”, “us”). By texting {Agent}, you agree to these Terms and to the conversations.now Terms of Use."
+        ],
+        "sections": [
+          {
+            "h": "1. Eligibility",
+            "p": [
+              "You must be at least 18 years old to use {Agent}. By using it, you confirm that you meet this requirement and that you’re authorized to use the phone number you text from."
+            ]
+          },
+          {
+            "h": "2. What {Agent} is",
+            "p": [
+              "{Agent} is an artificial intelligence system. Its replies are generated automatically and may be inaccurate, incomplete or inappropriate. You’re not communicating with {Creator} personally, and using {Agent} doesn’t create a professional relationship with {CreatorShort}. Don’t rely on a reply without checking it."
+            ]
+          },
+          {
+            "h": "3. Not professional advice",
+            "p": [
+              "{Agent} provides {Focus}. It doesn’t provide {NotAdvice}, and it isn’t a substitute for {Professional}. You’re responsible for your own decisions and their outcomes.",
+              "{Agent} isn’t an emergency service. If you’re in danger, call 911 or your local emergency number. In the U.S., you can call or text 988 to reach the Suicide & Crisis Lifeline."
+            ]
+          },
+          {
+            "h": "4. Text messages",
+            "p": [
+              "By texting {Agent}, you agree to receive text messages from it at that number. These include {Cadence}, and support messages. Message frequency varies. Message and data rates may apply.",
+              "Reply STOP to stop messages. We’ll send one message confirming you’ve opted out. Reply START to opt back in. Reply HELP for help, or email support@vantura.ai. Mobile carriers aren’t liable for delayed or undelivered messages. We don’t share your mobile number or messaging consent with third parties for their marketing."
+            ]
+          },
+          {
+            "h": "5. Acceptable use",
+            "p": [
+              "You agree not to use {Agent} to harass, threaten or harm anyone; share someone else’s private information without permission; send unlawful, sexual or abusive content; impersonate anyone; or attempt to disrupt, reverse engineer or extract data from the service."
+            ]
+          },
+          {
+            "h": "6. What you send",
+            "p": [
+              "You keep ownership of the messages, photos and other content you send. You give us a worldwide, non-exclusive, royalty-free license to use that content to operate and improve {Agent}. Sending a photo doesn’t give us permission to publish it. You confirm you have the right to share what you send."
+            ]
+          },
+          {
+            "h": "7. {Creator}’s materials",
+            "p": [
+              "{Agent} is based on materials owned by {Creator} or their licensors, used with permission. You may use what {Agent} shares for your own personal, non-commercial purposes."
+            ]
+          },
+          {
+            "h": "8. Fees",
+            "p": [
+              "{Fees}"
+            ]
+          },
+          {
+            "h": "9. Third-party services",
+            "p": [
+              "{Agent} works through messaging services, like Apple Messages, operated by others. Your use of them is subject to their terms. We aren’t responsible for their performance or outages."
+            ]
+          },
+          {
+            "h": "10. Privacy",
+            "p": [
+              "The {Agent} Privacy Policy explains how we collect, use and protect your information."
+            ]
+          },
+          {
+            "h": "11. Suspension and termination",
+            "p": [
+              "We may suspend or end your access to {Agent} at any time, including if you violate these Terms. We may change or discontinue {Agent} at any time."
+            ]
+          },
+          {
+            "h": "12. Disclaimer of warranties",
+            "p": [
+              "{Agent} is provided “as is” and “as available”, without warranties of any kind, express or implied. We don’t warrant that it will be uninterrupted, secure or error-free."
+            ]
+          },
+          {
+            "h": "13. Limitation of liability",
+            "p": [
+              "To the fullest extent permitted by law, {Operator}, {Creator} and their affiliates won’t be liable for any indirect, incidental, consequential or punitive damages, or any loss of profits, data or goodwill, arising from your use of {Agent}, including its automated replies."
+            ]
+          },
+          {
+            "h": "14. Indemnification",
+            "p": [
+              "You agree to indemnify and hold harmless {Operator}, {Creator} and their affiliates from claims arising from your violation of these Terms or misuse of {Agent}."
+            ]
+          },
+          {
+            "h": "15. Governing law",
+            "p": [
+              "These Terms are governed by the laws of the State of Delaware, without regard to its conflict-of-law rules, and disputes will be resolved in the state or federal courts located in Delaware."
+            ]
+          },
+          {
+            "h": "16. Changes to these Terms",
+            "p": [
+              "We may update these Terms. Updates will be posted here with a new “Last updated” date. Continuing to use {Agent} after an update means you accept it."
+            ]
+          },
+          {
+            "h": "17. Contact",
+            "p": [
+              "Questions about these Terms? Email support@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "privacy": {
+        "meta": [
+          {
+            "label": "Last updated",
+            "value": "November 19, 2026"
+          }
+        ],
+        "intro": [
+          "This Privacy Policy explains how {Operator} (“we”, “us”) collects, uses and shares information when you use {Agent}, an automated conversation in Messages based on the work of {Creator}."
+        ],
+        "sections": [
+          {
+            "h": "1. Information we collect",
+            "p": [
+              "Information you send: your phone number or messaging ID, the messages you send and the replies {Agent} generates, and anything you choose to share, such as your name, photos, preferences, time zone or {Activity}.",
+              "Information collected automatically: message timestamps, delivery status and records of your messaging consent and opt-outs."
+            ]
+          },
+          {
+            "h": "2. How we use information",
+            "p": [
+              "To reply to you and remember the context of your conversation. To {Purpose}. To provide support, keep {Agent} safe and prevent abuse. To understand how {Agent} is used and improve it. To comply with legal obligations."
+            ]
+          },
+          {
+            "h": "3. AI processing",
+            "p": [
+              "Your messages are processed by artificial intelligence models, provided by service providers acting on our behalf, to generate {Agent}’s replies."
+            ]
+          },
+          {
+            "h": "4. How we share information",
+            "p": [
+              "We don’t sell your personal information. We share it only:",
+              "With service providers for messaging, AI, hosting and support, who process it on our behalf. With {Creator}, in aggregated or de-identified form, to understand how {Agent} is used. If required by law or to protect safety, rights or property. In connection with a merger, acquisition or sale of assets. With your consent.",
+              "Authorized members of our team may review conversations to provide support, investigate problems and keep {Agent} safe."
+            ]
+          },
+          {
+            "h": "5. Text messaging",
+            "p": [
+              "We use your mobile number to send the messages described in the {Agent} Terms. No mobile information is shared with third parties or affiliates for marketing or promotional purposes. Your messaging opt-in data and consent aren’t shared with any third parties."
+            ]
+          },
+          {
+            "h": "6. Retention",
+            "p": [
+              "We keep your information while you use {Agent} and as needed to provide it, meet legal obligations, resolve disputes and enforce our agreements. When it’s no longer needed, we delete or de-identify it."
+            ]
+          },
+          {
+            "h": "7. Your choices and rights",
+            "p": [
+              "Reply STOP at any time to stop messages. Stopping messages doesn’t delete your information. To access, correct or delete your information, email privacy@vantura.ai from, or with, the phone number you use. Depending on where you live, you may have additional rights. We may need to verify your request."
+            ]
+          },
+          {
+            "h": "8. Sensitive information",
+            "p": [
+              "{Agent} isn’t a clinical service. Please don’t send {Sensitive}. If you choose to share health or other sensitive details, we use them only to reply to you."
+            ]
+          },
+          {
+            "h": "9. Security",
+            "p": [
+              "We use reasonable technical and organizational measures to protect your information. No system is completely secure, so we can’t guarantee absolute security."
+            ]
+          },
+          {
+            "h": "10. Children",
+            "p": [
+              "{Agent} isn’t intended for anyone under 18. We don’t knowingly collect information from children, and we’ll delete it if we learn we have."
+            ]
+          },
+          {
+            "h": "11. International users",
+            "p": [
+              "Your information may be processed in the United States and other places where our service providers operate."
+            ]
+          },
+          {
+            "h": "12. Changes to this policy",
+            "p": [
+              "We may update this policy. Updates will be posted here with a new “Last updated” date."
+            ]
+          },
+          {
+            "h": "13. Contact",
+            "p": [
+              "Questions or privacy requests: privacy@vantura.ai."
+            ]
+          }
+        ]
+      },
+      "support": {
+        "intro": [
+          "For questions about {Agent}, help getting started or something that isn’t working, email support@vantura.ai. Include the phone number you text from so we can find your conversation.",
+          "For privacy requests, email privacy@vantura.ai.",
+          "This inbox doesn’t reach {CreatorShort} personally and can’t provide {NotAdvice}. Please don’t send {Sensitive} by email."
+        ],
+        "sections": [
+          {
+            "h": "Stop or restart messages",
+            "p": [
+              "Reply STOP to {Agent} at any time. Reply START to begin again, or HELP for help."
+            ]
+          },
+          {
+            "h": "Changed your number?",
+            "p": [
+              "Email support@vantura.ai with your old and new number and we’ll move your conversation."
+            ]
+          }
+        ]
+      }
+    },
+    "operatorUrl": "https://vantura.ai"
+  },
+  "categories": [
+    {
+      "id": "health",
+      "name": "Health & Performance",
+      "topic": "health and performance",
+      "short": "Health"
+    }
+  ],
+  "iconTones": {
+    "stone": {
+      "bg": "#E7E4DC",
+      "fg": "#2E2C27"
+    },
+    "sage": {
+      "bg": "#DCE6DF",
+      "fg": "#24402F"
+    },
+    "clay": {
+      "bg": "#EDDDD3",
+      "fg": "#5A2E1C"
+    },
+    "slate": {
+      "bg": "#DDE2E8",
+      "fg": "#25303D"
+    },
+    "sand": {
+      "bg": "#EFE6CF",
+      "fg": "#4A3B12"
+    },
+    "plum": {
+      "bg": "#E6DDE6",
+      "fg": "#432A43"
+    },
+    "ink": {
+      "bg": "#2A2925",
+      "fg": "#F4F2EC"
+    }
+  },
+  "icons": {
+    "live-wide": {
+      "initials": "AL",
+      "tone": "stone",
+      "src": "assets/icons/live-wide.png"
+    },
+    "vantura": {
+      "initials": "V",
+      "tone": "ink",
+      "src": "assets/icons/vantura.png"
+    }
+  },
+  "previews": {
+    "live-wide": [
+      {
+        "from": "newsletter",
+        "text": "Short version: your friends are part of your health, and loneliness hits the body harder than most of us think"
+      },
+      {
+        "from": "reader",
+        "text": "Honestly I’ve been so busy I barely see my friends"
+      },
+      {
+        "from": "newsletter",
+        "text": "So common! Busy isn’t the same as connected though"
+      },
+      {
+        "from": "reader",
+        "text": "Fair. Where would I even start?",
+        "reaction": "heart"
+      },
+      {
+        "from": "newsletter",
+        "text": "Start small, like one meal this week with someone you like and no phones. What do you want more of right now?"
+      }
+    ]
+  },
+  "replies": {
+    "live-wide": [
+      "More energy",
+      "Better sleep",
+      "Less stress"
+    ]
+  },
+  "entries": [
+    {
+      "id": "live-wide",
+      "notification": "One small challenge a week.",
+      "title": "Live Wide",
+      "publisher": "Dr. Kavin Mistry / MistryMD",
+      "category": "health",
+      "description": "Practical insights on human biology, modern life, and daily rhythms for more energy and clarity.",
+      "sourceUrl": "https://kavinmistrymd.com/",
+      "iconKey": "live-wide",
+      "messaging": {
+        "cadence": "TBD",
+        "access": "TBD",
+        "destination": "+14408692260",
+        "startText": "Hey Live Wide",
+        "display": "+1 (440) 869-2260",
+        "demo": false,
+        "verified": true
+      },
+      "previewKey": "live-wide",
+      "creator": "Dr. Kavin Mistry",
+      "creatorUrl": "https://kavinmistrymd.com/",
+      "prompts": [
+        "More energy and better rest.",
+        "A clearer, calmer mind.",
+        "Better habits around food and movement.",
+        "Deeper connections with the people I care about.",
+        "A stronger sense of purpose."
+      ],
+      "welcome": "Hey, I’m Live Wide by Dr. Kavin Mistry! Want to see a sample challenge?",
+      "briefing": {
+        "label": "Sample challenge · 5 cards",
+        "count": 5,
+        "pattern": "assets/carousels/live-wide-challenge/{n}.webp",
+        "alts": [
+          "Kavin Mistry MD. This week’s challenge is here. 25 minutes. One thing. Photo of an open notebook and pen on a sunlit desk. #01",
+          "How many days will you do? Monday through Friday. One focused block a day. #02",
+          "Give your attention one place to land. Phone notifications can disrupt attention, even when you don’t respond. Silence nonessential alerts; keep emergency access. Photo of a phone, hourglass and mug. #03",
+          "Then make room. A gentle break may help a fresh perspective emerge. After your focus block, take a quiet, screen-free pause. Notice how it feels. Photo of a bench on a garden path. #04",
+          "Show me your focus. Send me a pic or text each day you complete the challenge. A text bubble reads: 25 minutes on my draft. Then a quiet break. Check-in at week’s end. #05"
+        ]
+      },
+      "shortDescription": "Brain health and daily rhythms",
+      "latest": {
+        "title": "Who’s in your corner?",
+        "line": "Relationships deserve attention in everyday health.",
+        "illustrative": true
+      },
+      "displayName": "Live Wide",
+      "preBriefing": [
+        {
+          "from": "reader",
+          "text": "Sure, go for it"
+        }
+      ],
+      "wallpaper": {
+        "src": "assets/backgrounds/live-wide.jpg",
+        "tint": "rgba(30,17,13,0.26)",
+        "side": "rgba(36,21,15,0.5)",
+        "react": "rgb(70,40,30)",
+        "toast": "rgb(42,24,18)",
+        "menu": "rgba(40,23,17,0.92)"
+      },
+      "companion": {
+        "purpose": "Weekly practices based on Dr. Kavin Mistry’s educational work, in Messages.",
+        "brand": "Dr. Kavin Mistry",
+        "operator": "Vantura Inc.",
+        "scope": "{Agent} provides {Focus}. It doesn’t provide {NotAdvice}, and it isn’t an emergency service.",
+        "scopeReview": false,
+        "support": {
+          "label": "Support · support@vantura.ai",
+          "href": "mailto:support@vantura.ai"
+        },
+        "privacyRequests": {
+          "label": "Privacy · privacy@vantura.ai",
+          "href": "mailto:privacy@vantura.ai"
+        },
+        "policies": {
+          "terms": null,
+          "privacy": null
+        },
+        "automatedNote": "{Agent} is automated and uses AI to generate replies. You’re not texting {CreatorShort}, and a reply can be incomplete or mistaken.",
+        "draftLabel": "",
+        "vars": {
+          "Agent": "Live Wide",
+          "Creator": "Dr. Kavin Mistry",
+          "CreatorShort": "Dr. Mistry",
+          "Operator": "Vantura Inc.",
+          "Description": "Live Wide brings Dr. Kavin Mistry’s educational work into Messages. It helps you move, think and connect a little more each week, with small, practical challenges and a conversation you can come back to anytime.",
+          "HowItWorks": "Every Monday, Live Wide texts you one small challenge to try through Friday. Text or send a pic when you do it, ask a follow-up anytime, and get a recap of your week on Saturday. Daily reminders are optional.",
+          "Fees": "Live Wide is free. If that ever changes, we’ll tell you before you’re charged.",
+          "Focus": "general education and wellness information",
+          "NotAdvice": "medical advice, diagnosis or treatment",
+          "Professional": "care from a qualified healthcare professional",
+          "Cadence": "one challenge and one recap each week, daily reminders if you choose them, replies to the messages you send",
+          "Activity": "challenge check-ins",
+          "Purpose": "run the weekly challenge, send reminders you ask for and your weekly recap",
+          "Sensitive": "medical records or other sensitive health details"
+        }
+      },
+      "searchHint": "Brain health",
+      "tree": {
+        "opener": [
+          "Hey, I’m Live Wide by Dr. Mistry!",
+          "Kavin’s big idea is that a good life isn’t just about length, it’s about width. More energy, more presence, more connection",
+          "So, where would you start?"
+        ],
+        "options": [
+          {
+            "label": "More energy",
+            "reply": [
+              "You’re in good company. Most of us are running on coffee and good intentions",
+              "When do you feel it most?"
+            ],
+            "options": [
+              {
+                "label": "Mornings",
+                "reply": [
+                  "Mornings are hard when your body doesn’t know it’s morning yet",
+                  "We evolved waking up to sunlight, and now most of us wake up to a phone in a dark room. Try a few minutes of daylight before any screen"
+                ],
+                "finalReact": [
+                  "heart",
+                  "like",
+                  "bang"
+                ]
+              },
+              {
+                "label": "The afternoon",
+                "reply": [
+                  "The 3pm dip, right?",
+                  "Hours of sitting make it worse. After lunch, get up and move for two or three minutes before the next task. No routine needed"
+                ],
+                "finalReact": [
+                  "heart",
+                  "like",
+                  "heart"
+                ]
+              },
+              {
+                "label": "Winding down",
+                "reply": [
+                  "A busy mind doesn’t switch off just because the day ended",
+                  "Pick one cue that means “done for today,” like dimming the lights or leaving your phone in another room. Same time every night"
+                ],
+                "finalReact": [
+                  "heart",
+                  "like",
+                  "like"
+                ]
+              }
+            ]
+          },
+          {
+            "label": "A clearer mind",
+            "reply": [
+              "Now, that one’s about attention more than effort",
+              "What pulls you away most?"
+            ],
+            "options": [
+              {
+                "label": "My phone",
+                "reply": [
+                  "Most of us pick it up before we’ve even decided to",
+                  "Next conversation you have, put it out of reach, not just face down. Kavin calls it being Here. One conversation is enough to start"
+                ]
+              },
+              {
+                "label": "The next task",
+                "reply": [
+                  "Full calendar, mind always one step ahead. Kavin sees this all the time",
+                  "Before you switch tasks, finish one small thing completely. It teaches your attention to stay where you are"
+                ]
+              },
+              {
+                "label": "My own thoughts",
+                "reply": [
+                  "Physically there, mentally somewhere else",
+                  "Next time someone’s talking, listen to the end of their thought before planning your reply. If your mind wanders, come back to their last few words"
+                ]
+              }
+            ],
+            "react": "heart"
+          },
+          {
+            "label": "More connection",
+            "reply": [
+              "Love that one. It’s usually the first thing to go when life gets full",
+              "Is it more time with people, or feeling closer when you’re together?"
+            ],
+            "options": [
+              {
+                "label": "More time",
+                "reply": [
+                  "Busy seasons have a way of pushing people to “later”",
+                  "Text one person today and suggest something small, a walk or a coffee. Small and specific beats a big plan"
+                ],
+                "react": "heart"
+              },
+              {
+                "label": "Feeling closer",
+                "reply": [
+                  "That’s usually about attention, not time",
+                  "Next time you’re together, ask one question you don’t know the answer to, and let them finish before you jump in"
+                ],
+                "react": "like"
+              },
+              {
+                "label": "Both, honestly",
+                "reply": [
+                  "Honest answer, and a really common one",
+                  "Start with one person. Make a little time, then give them your full attention. One good conversation tends to lead to the next"
+                ],
+                "react": "bang"
+              }
+            ]
+          }
+        ],
+        "final": [
+          "I’ll try that",
+          "Tell me more",
+          "Another idea"
+        ]
+      },
+      "pages": {
+        "order": [
+          "assessment"
+        ],
+        "assessment": {
+          "type": "assessment",
+          "label": "Assessment",
+          "eyebrow": "Assessment",
+          "title": "Alignment Index",
+          "intro": "Rate how true each statement is for you right now. There are no right answers.",
+          "meta": "21 statements · About 4 minutes",
+          "disclaimer": "This assessment is educational and not medical advice. It does not diagnose, treat, or prevent any condition. If you have concerning symptoms, consult a licensed clinician.",
+          "scale": [
+            "Never True",
+            "Rarely True",
+            "Sometimes True",
+            "Often True",
+            "Always True"
+          ],
+          "sections": [
+            {
+              "id": "earth",
+              "name": "Earth Connection",
+              "questions": [
+                "I spend at least 15 minutes outdoors each day in natural light or nature.",
+                "I make physical contact with natural surfaces (grass, soil, sand) weekly.",
+                "I feel recharged after time in nature rather than drained."
+              ]
+            },
+            {
+              "id": "body",
+              "name": "Body Connection",
+              "questions": [
+                "I am aware of my posture and movement throughout the day.",
+                "I engage in regular physical activity that supports mobility and strength.",
+                "I feel in tune with the physical signals my body sends me."
+              ]
+            },
+            {
+              "id": "food",
+              "name": "Food Connection",
+              "questions": [
+                "The majority of my meals come from whole, unprocessed foods.",
+                "I eat in a mindful, unrushed way and listen to hunger/fullness cues.",
+                "I feel energized—not sluggish—after eating."
+              ]
+            },
+            {
+              "id": "mind",
+              "name": "Mind Connection",
+              "questions": [
+                "I have daily moments of stillness, reflection, or breath awareness.",
+                "I can bring my attention back to the present moment when I’m distracted.",
+                "I feel mentally clear and focused most days."
+              ]
+            },
+            {
+              "id": "purpose",
+              "name": "Purpose Connection",
+              "questions": [
+                "I wake up with a clear sense of why I do what I do.",
+                "My daily actions feel aligned with my deeper values.",
+                "I am using my unique gifts in service to something greater."
+              ]
+            },
+            {
+              "id": "tribe",
+              "name": "Tribe Connection",
+              "questions": [
+                "I feel supported and connected to a trusted circle of people.",
+                "I engage in regular face-to-face conversations with people I care about.",
+                "I can be emotionally authentic around others."
+              ]
+            },
+            {
+              "id": "cosmos",
+              "name": "Mortality / Cosmos Connection",
+              "questions": [
+                "I reflect on the finite nature of life and let it guide how I live.",
+                "I take time to experience awe—through nature, art, or stillness.",
+                "I feel part of something bigger than myself."
+              ]
+            }
+          ],
+          "code": {
+            "prefix": "AI",
+            "version": 1
+          },
+          "cta": "Text Live Wide",
+          "doneTitle": "You’re all set, {name}.",
+          "doneBody": "Text Live Wide to see what your answers say.",
+          "phrase": "Hi, I’m {name}. I just finished the Alignment Index. My code is {code}."
+        }
+      },
+      "flow": {
+        "opener": [
+          "Hey, I’m Live Wide by Dr. Kavin Mistry!",
+          "His big idea: a good life isn’t just about length, it’s about width. More room to move, think and connect",
+          "Each week I text you one small challenge and help it stick",
+          "Where should we start?"
+        ],
+        "cards": {
+          "challenge": {
+            "label": "Sample challenge · 5 cards",
+            "count": 5,
+            "pattern": "assets/carousels/live-wide-challenge/{n}.webp",
+            "alts": [
+              "Kavin Mistry MD. This week’s challenge is here. 25 minutes. One thing. Photo of an open notebook and pen on a sunlit desk. #01",
+              "How many days will you do? Monday through Friday. One focused block a day. #02",
+              "Give your attention one place to land. Phone notifications can disrupt attention, even when you don’t respond. Silence nonessential alerts; keep emergency access. Photo of a phone, hourglass and mug. #03",
+              "Then make room. A gentle break may help a fresh perspective emerge. After your focus block, take a quiet, screen-free pause. Notice how it feels. Photo of a bench on a garden path. #04",
+              "Show me your focus. Send me a pic or text each day you complete the challenge. A text bubble reads: 25 minutes on my draft. Then a quiet break. Check-in at week’s end. #05"
+            ]
+          }
+        },
+        "branches": [
+          {
+            "key": "challenge",
+            "label": "Show me a sample challenge",
+            "react": "heart",
+            "reply": [
+              "Here’s a sample. This one’s all about focus"
+            ],
+            "card": "challenge",
+            "after": [
+              "Text me when you’re ready to start"
+            ],
+            "final": "Get started"
+          },
+          {
+            "key": "focus",
+            "label": "Help me focus",
+            "reply": [
+              "Now, that one’s about attention more than effort",
+              "What pulls you away most?"
+            ],
+            "options": [
+              {
+                "label": "My phone",
+                "react": "like",
+                "reply": [
+                  "Most of us pick it up before we’ve even decided to",
+                  "Try this: pick one thing, silence nonessential alerts and give it 25 minutes. Phone out of reach, not just face down",
+                  "That’s actually one of my challenges. Want to try it with me?"
+                ]
+              },
+              {
+                "label": "Switching tasks",
+                "react": "heart",
+                "reply": [
+                  "Full calendar, mind always one step ahead, right?",
+                  "Pick one thing and give it a full 25 minutes before you switch. Then take a quiet break, away from any screen",
+                  "That’s actually one of my challenges. Want to try it with me?"
+                ]
+              },
+              {
+                "label": "My own thoughts",
+                "react": "heart",
+                "reply": [
+                  "Physically there, mentally somewhere else. Really common",
+                  "Before you start, write down whatever’s on your mind. Then give one thing a full, focused 25 minutes",
+                  "Your thoughts will still be there after. Want to try it with me?"
+                ]
+              }
+            ],
+            "final": "Get started"
+          },
+          {
+            "key": "how",
+            "label": "How does it work?",
+            "reply": [
+              "Every Monday I text you one small challenge for the week",
+              "Text or send a pic when you do it. Miss a day? No big deal",
+              "On Saturday I send a recap, and you can text me anytime"
+            ],
+            "final": "Get started"
+          },
+          {
+            "key": "free",
+            "label": "Is it free?",
+            "react": "like",
+            "reply": [
+              "Yep, it’s free",
+              "Just text me to start. You can text STOP anytime"
+            ],
+            "final": "Get started"
+          }
+        ],
+        "cta": "Get started",
+        "askPlaceholder": "Ask Live Wide anything",
+        "phraseText": "Hey Live Wide"
+      }
+    }
+  ],
+  "library": [
+    "live-wide"
+  ],
+  "featured": [
+    "live-wide"
+  ]
+}
