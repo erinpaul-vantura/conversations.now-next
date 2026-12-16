@@ -25,7 +25,7 @@ export class Navigation {
     router.push(path, this.routeContext());
 
     if (this.app.state.handoff) this.app.messages.closeHandoff(false);
-    this.app.setState({ infoPage: view, dirIntro: false, cPanel: null, moreOpen: false });
+    this.app.setState({ infoPage: view, dirIntro: false, cPanel: null, menu: null });
   };
   private pageMotionState(s: Partial<State>) {
     return { agent: s.selId, platform: s.infoPage, directory: !s.selId && s.dirView && !s.infoPage && !s.cPanel };
@@ -83,7 +83,7 @@ export class Navigation {
     this.app.messages.cancelClose();
     this.app.setState(
       {
-        ...next, dirIntro: this.app.state.dirIntro && this.app.routes.isDirectory(), moreOpen: false, plusOpen: false, catOpen: false,
+        ...next, dirIntro: this.app.state.dirIntro && this.app.routes.isDirectory(), menu: null,
         ...(prior.selId !== next.selId ? { cardIdx: 0 } : {}),
       },
       () => {
@@ -113,7 +113,7 @@ export class Navigation {
     if (id === 'live-wide' || id === bookingId) router.enterConversation(desktop, id);
     this.app.setState({
       ...(fromDesktopDirectory ? { sideHidden: true } : {}), selId: id, dirView: false, dirIntro: false, infoPage: null, cPanel: null,
-      handoff: null, cardIdx: 0, plusOpen: false, catOpen: false, moreOpen: false,
+      handoff: null, cardIdx: 0, menu: null,
     });
   }
   back = () => {
@@ -137,15 +137,15 @@ export class Navigation {
     this.pageAnimation = null;
     this.dismissRoute();
   };
-  openCompanion = (id: string, view: string, from?: string) => {
+  openCompanion = (id: string, view: string) => {
     const router = this.app.routes,
       path = router.companion(id, view);
     if (!path && !view.startsWith('p:')) return;
-    if (path) router.push(path, this.routeContext({ from: from || null }));
+    if (path) router.push(path, this.routeContext());
 
     if (this.app.state.handoff) this.app.messages.closeHandoff(false);
     this.app.setState(
-      { infoPage: null, cPanel: { id, view, from: from || null }, plusOpen: false, moreOpen: false, catOpen: false },
+      { infoPage: null, cPanel: { id, view }, menu: null },
       () =>
         this.app.frame(() => {
           const h = document.getElementById('vt-info-h');
@@ -191,7 +191,7 @@ export class Navigation {
     const pInfo = this.previousInfo ?? null;
     this.previousInfo = this.app.state.infoPage;
     if (this.app.state.infoPage && !pInfo) document.getElementById('vt-info-h')?.focus({ preventScroll: true });
-    if (!this.app.state.infoPage && pInfo) this.app.menus.moreRef.current?.focus({ preventScroll: true });
+    if (!this.app.state.infoPage && pInfo) this.app.menus.triggers.more.current?.focus({ preventScroll: true });
   }
   dispose() {
     this.pageAnimation?.cancel();

@@ -60,7 +60,6 @@ export function transcript(app: Controller, e: Entry) {
     animation = rm ? 'none' : 'vtIn .42s cubic-bezier(.32,.72,0,1) both';
   const typing = playing && play?.typing;
   const lastOut = messages.map(m => !!m.out).lastIndexOf(true);
-  const sizes = messages.map((m, i) => ({ kind: i === cardAt ? 'card' : m.out ? 'out' : 'in', length: m.text.length }));
   function shape(i: number, out: boolean, react: boolean): Bubble {
     const hidden = i >= shown && i < messages.length;
     const previous = messages[i - 1];
@@ -90,7 +89,7 @@ export function transcript(app: Controller, e: Entry) {
     return {
       ...style, text, who: card ? e.title + ' sent a preview' : out ? 'You:' : e.title + ':', img: !!card, imgStyle,
       hasReact: !!r && !(i === lastOut && app.state.rxHide === e.id), reactLabel: r ? e.title + ' ' + verbs[r] + ' this' : '', reactStyle,
-      rHeart: r === 'heart', rLike: r === 'like', rHaha: r === 'haha', rBang: r === 'bang',
+      reaction: r,
     };
   });
   const dots = typing ? shape(messages.length, false, false) : null;
@@ -134,11 +133,7 @@ export function transcript(app: Controller, e: Entry) {
         ? 'background-color .15s ease, color .15s ease'
         : rm
         ? 'opacity .2s ease'
-        : 'opacity .35s ease ' +
-          i * 110 +
-          'ms, transform .55s cubic-bezier(.32,.72,0,1) ' +
-          i * 110 +
-          'ms, background-color .15s ease, color .15s ease',
+        : `opacity .35s ease ${i * 110}ms, transform .55s cubic-bezier(.32,.72,0,1) ${i * 110}ms, background-color .15s ease, color .15s ease`,
       ...(primary
         ? { gap: '6px', paddingRight: '14px', backgroundColor: 'var(--accent)', color: '#FFFFFF', fontWeight: 600, boxShadow: 'none' }
         : {}),
@@ -148,8 +143,8 @@ export function transcript(app: Controller, e: Entry) {
     };
   });
   return {
-    sizes, activeCard, welcomePre: rendered[0].text, welcomeBubble: rendered[0].bubble, welcomeBg: rendered[0].bg,
-    preMessages: cardAt > 0 ? rendered.slice(1, cardAt) : [], messages: rendered.slice(Math.max(1, cardAt + 1)),
+    sequence: messages, activeCard,
+    preMessages: cardAt > 0 ? rendered.slice(0, cardAt) : [], messages: rendered.slice(cardAt + 1),
     hasBriefing: !!activeCard, cardDisp: cardAt >= shown ? 'none' : 'flex',
     cardAnim: play && !rm ? 'vtIn .5s cubic-bezier(.32,.72,0,1) both' : 'none', typing: dots, typingLabel: e.title + ' is typing',
     // Choices wait until playback has fully finished, as in the handoff.

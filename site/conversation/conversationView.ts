@@ -10,7 +10,7 @@ export class ConversationView {
   private actions(e: Entry) {
     const isSaved = this.app.state.saved.includes(e.id);
     return {
-      ...this.app.menus.actions(),
+      ...this.app.menus.control('plus'),
       // Booking offers Share only. Save and About belong to companions.
       showCompanionActions: e.id !== bookingId,
       saveFill: isSaved ? 'currentColor' : 'none',
@@ -50,7 +50,8 @@ export class ConversationView {
         this.app.setState({ copied: e.id });
         this.app.cancel(this.copyTimer);
         this.copyTimer = this.app.delay(() => {
-          this.app.setState({ copied: null, plusOpen: false });
+          this.app.setState({ copied: null });
+          if (this.app.state.menu === 'plus') this.app.menus.closeMenus(false);
         }, 1200);
       },
     };
@@ -68,12 +69,12 @@ export class ConversationView {
       desktop, title: e.title, mDetailRef: this.app.navigation.mDetailRef,
       header: {
         desktop, toggle, start, ...splitTitle(e.title), img: iconUrl(data, e), openLabel: booking ? 'Book a call with ' + e.title : 'Open ' + e.title + ' in Messages',
-        actions: this.actions(e), ...this.app.header.view(desktop), cta, pillTitle: desktop ? cta : '', back: this.app.navigation.back, backAria: 'Back to ' + category,
+        actions: this.actions(e), ...this.app.header.view(), cta, pillTitle: desktop ? cta : '', back: this.app.navigation.back, backAria: 'Back to ' + category,
         hdrCols: layout === 'mobile' ? '44px minmax(0,1fr) 44px' : '96px minmax(0,1fr) 96px',
         mHdrTop: layout === 'mobile' ? '12px' : '16px', mHdrX: tablet ? '24px' : '14px', mIcon: tablet ? '62px' : '56px',
       },
       transcript: {
-        desktop, ...story, title: e.title, chatMask, chatPadTop, chatPad: chatPadTop + (tablet ? ' 16px 126px' : ' 12px 134px'),
+        desktop, ...story, chatMask, chatPadTop, chatPad: chatPadTop + (tablet ? ' 16px 126px' : ' 12px 134px'),
         chatRef: this.app.playback.chatRef, onChatScroll: this.app.header.measureScroll,
         carousel: {
           desktop, hasBriefing, cardDisp, cardAnim, stageRef: this.app.cards.setStage, cardW: tablet ? '268px' : '232px',

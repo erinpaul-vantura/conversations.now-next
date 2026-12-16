@@ -59,45 +59,32 @@ export function Carousel(carousel: Chat['transcript']['carousel']) {
               background: 'transparent', cursor: carousel.stageCursor,
             }} />
         </div>
-        <button type="button" aria-label="Previous card" disabled={carousel.prevDisabled} onClick={carousel.prev}
-          style={{
-            position: 'absolute', top: '50%', left: '-22px', zIndex: '2', width: '44px', height: '44px', marginTop: '-22px',
-            padding: '0', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'pointer', opacity: carousel.prevOpacity, pointerEvents: carousel.prevPe, transition: carousel.navTrans,
-          }}>
-          <span
-            style={{
-              width: '28px', height: '28px', borderRadius: '50%', background: 'var(--bg)', color: 'var(--ink)',
-              border: '1px solid var(--line)', boxShadow: '0 1px 4px rgba(0,0,0,0.16)', display: 'flex', alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              <path d="M15 5l-7 7 7 7" />
-            </svg>
-          </span>
-        </button>
-        <button type="button" aria-label="Next card" disabled={carousel.nextDisabled} onClick={carousel.next}
-          style={{
-            position: 'absolute', top: '50%', right: '-22px', zIndex: '2', width: '44px', height: '44px', marginTop: '-22px',
-            padding: '0', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'pointer', opacity: carousel.nextOpacity, pointerEvents: carousel.nextPe, transition: carousel.navTrans,
-          }}>
-          <span
-            style={{
-              width: '28px', height: '28px', borderRadius: '50%', background: 'var(--bg)', color: 'var(--ink)',
-              border: '1px solid var(--line)', boxShadow: '0 1px 4px rgba(0,0,0,0.16)', display: 'flex', alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </span>
-        </button>
+        {carousel.controls.map(({ label, disabled, move, side }) => {
+          const visible = carousel.navOn && !disabled;
+          return (
+            <button type="button" key={label} aria-label={label} disabled={disabled} onClick={move}
+              style={{
+                position: 'absolute', top: '50%', [side]: '-22px', zIndex: '2', width: '44px', height: '44px', marginTop: '-22px',
+                padding: '0', border: 'none', background: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                cursor: 'pointer', opacity: visible ? 1 : 0, pointerEvents: visible ? 'auto' : 'none', transition: carousel.navTrans,
+              }}>
+              <span
+                style={{
+                  width: '28px', height: '28px', borderRadius: '50%', background: 'var(--bg)', color: 'var(--ink)',
+                  border: '1px solid var(--line)', boxShadow: '0 1px 4px rgba(0,0,0,0.16)', display: 'flex', alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"
+                  strokeLinejoin="round" aria-hidden="true">
+                  <path d={side === 'left' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'} />
+                </svg>
+              </span>
+            </button>
+          );
+        })}
       </div>
       <span aria-live="polite"
-        style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+        className="sr-only">
         {carousel.cardPosLabel}
       </span>
     </div>

@@ -1,4 +1,4 @@
-import type { Controller, Done } from '../controller';
+import type { Controller } from '../controller';
 import { createRef } from 'react';
 import type { Entry } from '../content';
 import { transcript, walkFlow } from './flow';
@@ -10,7 +10,7 @@ export class Playback {
   private replyIds = new WeakMap<Element, string | null>();
   private followed = new WeakSet<HTMLElement>();
   private playingEntry: string | null = null;
-  private playSequence: { kind: string; length: number }[] = [];
+  private sequence: ReturnType<typeof walkFlow>['messages'] = [];
   private userScrolled = false;
   private followTop = 0;
   private repliesTimer?: number;
@@ -82,28 +82,27 @@ export class Playback {
     }
     this.app.setState({ play: { id, n: 0, typing: false }, paths }, () => this.playStep(id, 0));
   }
-  private playStep(id: string, n: number) {
-    const seq = this.playSequence;
+  // The intro and subsequent replies share a timeline. Only newly appended
+  // messages animate, and a card arrives without a typing indicator.
+  private playStep(id: string, n: number, from = 0) {
     if (this.playingEntry !== id || this.app.selectedId !== id) return;
-    if (n >= seq.length) {
-      this.app.setState({ play: null });
+    const message = this.sequence[n];
+    if (!message) {
+      this.app.setState({ play: null }, from ? () => this.followChat() : undefined);
       return;
     }
-    const kind = seq[n].kind,
-      len = seq[n].length;
-    const go = () =>
-      this.app.setState({ play: { id, n: n + 1, typing: false } }, () => {
+    const reveal = () => {
+      this.app.setState({ play: { id, n: n + 1, typing: false, from } }, () => {
         this.followChat();
-        this.playTimer = this.app.delay(() => this.playStep(id, n + 1), seq[n + 1]?.kind === 'out' ? 770 : 240);
+        const delay = message.card && from ? 900 : this.sequence[n + 1]?.out ? 770 : 240;
+        this.playTimer = this.app.delay(() => this.playStep(id, n + 1, from), delay);
       });
-    if (kind === 'out') {
-      go();
-      return;
-    }
-    const delay = kind === 'card' ? 1200 : (n === 0 ? 550 : 500) + Math.min(880, len * 11);
-    this.app.setState({ play: { id, n, typing: true } }, () => {
+    };
+    if (message.out || (message.card && from)) return reveal();
+    const delay = message.card ? 1200 : (n === 0 ? 550 : 500) + Math.min(880, message.text.length * 11);
+    this.app.setState({ play: { id, n, typing: true, from } }, () => {
       this.followChat();
-      this.playTimer = this.app.delay(go, delay);
+      this.playTimer = this.app.delay(reveal, delay);
     });
   }
   private followChat() {
@@ -135,7 +134,7 @@ export class Playback {
     if (this.app.state.play?.id === e.id) return;
     this.app.cancel(this.playTimer);
     const id = e.id,
-      from = this.playSequence.length;
+      from = this.sequence.length;
     const path = [...(this.app.state.paths[id] ?? []), step],
       paths = { ...this.app.state.paths, [id]: path };
     const { node } = walkFlow(e, path);
@@ -147,40 +146,11 @@ export class Playback {
     }
     this.userScrolled = false;
     this.followTop = 0;
-    const done = () => this.app.setState({ play: null }, () => this.followChat());
-    const show = (n: number, typing: boolean, next: Done, ms: number) => {
-      if (this.playingEntry !== id) return;
-      this.app.setState({ play: { id, n, typing, from } }, () => {
-        this.followChat();
-        this.playTimer = this.app.delay(next, ms);
-      });
-    };
-    function play(lines: string[], n: number, after: Done) {
-      const advance = (i: number) => {
-        if (i === lines.length) {
-          after();
-          return;
-        }
-        show(n + i, true, () => show(n + i + 1, false, () => advance(i + 1), 240), 500 + Math.min(880, lines[i].length * 11));
-      };
-      advance(0);
-    }
     this.app.cancel(this.reactionTimer);
     this.app.setState({ paths, rxHide: node.react ? id : null, play: { id, n: from + 1, typing: false, from }, ...extra }, () => {
       this.followChat();
       if (node.react) this.reactionTimer = this.app.delay(() => this.app.setState({ rxHide: null }), 770);
-      this.playTimer = this.app.delay(
-        () =>
-          play(node.reply, from + 1, () => {
-            if (!node.card) {
-              done();
-              return;
-            }
-            const base = from + 2 + node.reply.length;
-            show(base, false, () => play(node.after ?? [], base, done), 900);
-          }),
-        node.react ? 1900 : 500,
-      );
+      this.playTimer = this.app.delay(() => this.playStep(id, from + 1, from), node.react ? 1900 : 500);
     });
   }
 
@@ -195,8 +165,8 @@ export class Playback {
     if (chat) chat.scrollTop = (id && this.threadScroll[id]) || 0;
   }
   prepare(entry: Entry) {
-    const { sizes, ...story } = transcript(this.app, entry);
-    this.playSequence = sizes;
+    const { sequence, ...story } = transcript(this.app, entry);
+    this.sequence = sequence;
     return story;
   }
   dispose() {

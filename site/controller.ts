@@ -1,10 +1,10 @@
 import { viewport } from './shell/viewport';
 import { masks, measureFades } from './shell/fades';
 import { createBrowserRoutes } from './routes';
-import { initialState, preferences, type State } from './state';
+import { initialState, type State } from './state';
 import { article } from './information/articleData';
 import { syncHead } from './shell/head';
-import { bookingId, loadContent } from './content';
+import { bookingId, loadContent, wallpaperStyle } from './content';
 import { fitBubbles } from './conversation/bubbles';
 import { Playback } from './conversation/playback';
 import { Cards } from './conversation/cards';
@@ -83,10 +83,9 @@ export class Controller {
     document.documentElement.setAttribute('data-vt-app', '');
     this.boot.start();
     this.sidebar.listen(signal);
-    this.boot.observe(signal);
     loadContent(signal, true)
       .then(data => {
-        this.setState({ data });
+        this.setState({ data }, () => this.boot.openBranch(data));
         // Decode every thread's wallpaper and icon early, while the first thread is already usable.
         const warm = () => {
           this.threadImages = data.entries.flatMap(e => [e.wallpaper?.src, data.icons[e.iconKey]?.src]).filter(Boolean).map(src => {
@@ -110,7 +109,7 @@ export class Controller {
       'keydown',
       e => {
         if (e.key !== 'Escape') return;
-        if (this.state.infoPage && !this.state.moreOpen) this.navigation.closePlatform();
+        if (this.state.infoPage && this.state.menu !== 'more') this.navigation.closePlatform();
         else if (this.state.cPanel) this.navigation.closeCompanion();
         else if (this.state.handoff) this.messages.closeHandoff();
         else if (!this.menus.closeMenus(true) && this.state.selId && this.layout() !== 'desktop') this.navigation.back();
@@ -124,7 +123,6 @@ export class Controller {
       },
       { signal },
     );
-    this.setState(preferences());
     this.menus.listen(signal);
   }
   dispose() {
@@ -133,7 +131,6 @@ export class Controller {
     this.sidebar.dispose();
     this.cards.setStage(null);
     this.resize?.disconnect();
-    this.boot.dispose();
     this.playback.dispose();
     this.header.dispose();
     this.timers.forEach(id => clearTimeout(id));
@@ -177,18 +174,6 @@ export class Controller {
     this.navigation.focusPlatform();
     this.navigation.updatePageMotion();
   }
-  wallpaperFor = (id: string | null) => {
-    const d = this.state.data;
-    if (!id || !d) return null;
-    const e = d.entries.find(x => x.id === id);
-    return e && e.wallpaper ? e.wallpaper : null;
-  };
-  wallpaperVars = (id: string | null) => {
-    const w = this.wallpaperFor(id);
-    return w
-      ? { img: 'url("' + w.src + '")', bg: w.tint, side: w.side, react: w.react, toast: w.toast, menu: w.menu }
-      : { img: 'none', bg: 'transparent', side: 'transparent', react: 'transparent', toast: 'transparent', menu: 'transparent' };
-  };
   reducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
@@ -209,9 +194,8 @@ export class Controller {
     this.desktopDirectory = desktop && !entry && !cPanel;
     this.mobileChatFrame = frame.mobileChat;
     this.zoom = frame.appZoom;
-    this.autoplay.prompts = entry ? entry.prompts : [];
 
-    const wallpaper = customBg && !!this.wallpaperFor(this.selectedId);
+    const wallpaper = customBg && !!entry?.wallpaper;
     const { chatMask, listMask } = masks(this.state.fadeH, wallpaper);
     const sidebar = this.sidebar.view(this.desktopDirectory, this.selectedId);
     const directory = this.directory.view(layout, this.desktopDirectory, frame.appMinH);
@@ -219,12 +203,12 @@ export class Controller {
     const info = article(this);
     return {
       frame: {
-        ...frame, desktop, theme, showingList: this.showingList, wx: this.wallpaperVars(this.selectedId), convTheme: wallpaper ? 'wallx' : theme,
+        ...frame, desktop, theme, showingList: this.showingList, wx: wallpaperStyle(entry), convTheme: wallpaper ? 'wallx' : theme,
         dirReveal: this.boot.dirRevealPhase(), finishDirReveal: this.boot.finishDirReveal,
         bootShow: !this.state.bootDone, bootBg: selId === bookingId ? '#0B1A3A' : '#2A1812', bootOp: this.state.bootOut ? 0 : 1, bootPe: this.state.bootOut ? 'none' : 'auto',
         bootTrans: this.reducedMotion() ? 'opacity .2s ease' : 'opacity .45s ease', dMainRef: this.navigation.dMainRef,
       },
-      directory, sidebar: { ...sidebar.panel, listMask }, empty: !entry && !cPanel,
+      directory, sidebar: { ...sidebar.panel, listMask },
       conversation: !cPanel && chat ? { ...chat, mobileDetailH: frame.mobileChat ? '100%' : frame.appMinH } : null,
       companion: cPanel && chat && !infoPage ? {
         info, desktop, actions: chat.header.actions, closeInfo: this.navigation.closeCompanion, infoBackAria: 'Back to ' + chat.title,

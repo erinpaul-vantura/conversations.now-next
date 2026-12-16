@@ -7,29 +7,27 @@ import { Search } from '@/site/directory/Search';
 import { MoreMenu } from '@/site/directory/MoreMenu';
 import { Results } from '@/site/directory/Results';
 
-export function Sidebar({ panel, directory }: { panel: SidebarModel['panel'] & { listMask: string }; directory: DirectoryModel }) {
-  const { asideRef } = panel, { dListRef } = directory;
-  const sidebarStyle: Variables = {
+export function sidebarStyle(panel: SidebarModel['panel']): Variables {
+  return {
     '--side': panel.dirSide,
-    backdropFilter: 'var(--side-blur, none)',
-    WebkitBackdropFilter: 'var(--side-blur, none)',
-    position: 'relative',
-    overflow: 'hidden',
     flex: 'none',
     width: panel.sideW,
     marginLeft: panel.sideML,
     visibility: panel.sideVis,
-    opacity: 1,
     transition: panel.sideTrans,
-    minHeight: '0',
-    display: 'flex',
-    flexDirection: 'column',
     background: 'var(--side)',
     borderRight: '1px solid var(--line)',
   };
+}
+
+export function Sidebar({ panel, directory }: { panel: SidebarModel['panel'] & { listMask: string }; directory: DirectoryModel }) {
+  const { asideRef } = panel, { dListRef } = directory;
   return (
     <aside ref={asideRef} aria-label="Directory"
-      style={sidebarStyle}>
+      style={{
+        ...sidebarStyle(panel), backdropFilter: 'var(--side-blur, none)', WebkitBackdropFilter: 'var(--side-blur, none)',
+        position: 'relative', overflow: 'hidden', minHeight: 0, display: 'flex', flexDirection: 'column',
+      }}>
       <div
         style={{
           position: 'absolute', top: '0', left: '0', right: '0', zIndex: '3', pointerEvents: 'none', boxSizing: 'border-box',

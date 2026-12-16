@@ -1,6 +1,6 @@
 import type { Controller } from '../controller';
 import { createRef } from 'react';
-import { type Entry, type Content, iconUrl, bookingId } from '../content';
+import { type Entry, type Content, iconUrl, bookingId, wallpaperStyle } from '../content';
 import { qrImage } from './qr';
 
 export class Messages {
@@ -56,11 +56,11 @@ export class Messages {
     if (!this.app.state.handoff) this.handoffTrigger = document.activeElement;
     if (this.app.state.handoff !== e.id) {
       const path = this.app.routes.companion(e.id, 'messages');
-      if (path) this.app.routes.push(path, this.app.navigation.routeContext({ handoff: { hoQr: false, hoPhrase: phrase || null } }));
+      if (path) this.app.routes.push(path, this.app.navigation.routeContext({ handoff: { hoPhrase: phrase || null } }));
       this.app.autoplay.pause();
       this.handoffClosing = false;
       this.app.cancel(this.handoffTimer);
-      this.app.setState({ handoff: e.id, hoPhrase: phrase || null, hoQr: false, hoIn: false }, this.enter);
+      this.app.setState({ handoff: e.id, hoPhrase: phrase || null, hoIn: false }, this.enter);
       if (/iPhone|iPad|iPod|Macintosh|Android/.test(navigator.userAgent)) {
         const c0 = this.configuration(e);
         this.tryLaunch({ ...c0, phrase: phrase || c0.phrase });
@@ -145,8 +145,8 @@ export class Messages {
     return {
       hoPanelRef: this.hoPanelRef, hoCloseRef: this.hoCloseRef,
       real: c.real,
-      theme: this.app.state.customBg && this.app.wallpaperFor(he.id) ? 'wallx' : theme,
-      wx: this.app.wallpaperVars(he.id),
+      theme: this.app.state.customBg && he.wallpaper ? 'wallx' : theme,
+      wx: wallpaperStyle(he),
       xTop: G?.xTop || '16px',
       xLeft: G?.xLeft || 'calc(100% - 60px)',
       op: on ? 1 : 0,

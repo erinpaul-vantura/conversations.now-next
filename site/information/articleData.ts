@@ -76,7 +76,7 @@ export function article(app: Controller) {
       if (co.scope) paras.push(co.scope);
       for (const key of ['terms', 'privacy', 'support'])
         coLinks.push({
-          label: titles[key], bt: coLinks.length ? '0.5px solid var(--line)' : 'none', open: () => app.navigation.openCompanion(entry.id, key, 'about'),
+          label: titles[key], bt: coLinks.length ? '0.5px solid var(--line)' : 'none', open: () => app.navigation.openCompanion(entry.id, key),
         });
     }
   }

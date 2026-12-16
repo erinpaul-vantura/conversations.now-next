@@ -15,7 +15,7 @@ export class Listing {
 
   view(layout: string, desktopDirectory: boolean, appMinH: string) {
     const isDesktop = layout === 'desktop', selectedId = this.app.selectedId;
-    const { data: d, q, cat, view, catOpen, saved } = this.app.state;
+    const { data: d, q, cat, view, saved } = this.app.state;
     const entries = d?.entries ?? [];
     const cats = d?.categories ?? [];
     const catOf = (id: string) => cats.find(c => c.id === id) || { name: '' };
@@ -41,18 +41,17 @@ export class Listing {
         checkOp: on ? 1 : 0,
         bg: on ? 'var(--sel)' : 'transparent',
         select: () => {
-          this.app.setState({ cat: id, catOpen: false });
-          if (this.app.menus.menuTrigger) this.app.menus.menuTrigger.focus();
+          this.app.setState({ cat: id });
+          this.app.menus.closeMenus(true);
         },
       };
     };
     const catTop = [categoryOption('all', 'All conversations', false), categoryOption('saved', 'Saved', true)];
     const catList = cats.map(c => categoryOption(c.id, c.name, false));
-    const setView = (v: string) => () => {
-      this.app.setState({ view: v });
-      storePreference('view', v);
+    const setView = (view: 'list' | 'grid') => {
+      this.app.setState({ view });
+      storePreference('view', view);
     };
-    const viewSelected = (v: string) => view === v;
     const rows = shown.map(e => {
       const on = isDesktop && selectedId === e.id;
       return {
@@ -87,38 +86,13 @@ export class Listing {
         clearQuery: () => this.app.setState({ q: '' }),
       },
       filters: {
-        desktop: isDesktop, hdrCatW: desktopDirectory ? '300px' : 'auto', onMenuKey: this.app.menus.onMenuKey,
-        catLabel, catTop, catList, catOpen, catExpanded: catOpen ? 'true' : 'false', catAria: 'Show: ' + catLabel,
-        toggleCat: (ev: React.MouseEvent<HTMLElement>) => {
-          this.app.menus.menuTrigger = ev.currentTarget;
-          this.app.setState(st => ({ catOpen: !st.catOpen, plusOpen: false }));
-        },
+        desktop: isDesktop, hdrCatW: desktopDirectory ? '300px' : 'auto', ...this.app.menus.control('cat'),
+        catLabel, catTop, catList, view, setView,
         menuMax: Math.round(parseFloat(appMinH) * (isDesktop ? 0.62 : 0.5)) + 'px',
-        listPressed: viewSelected('list') ? 'true' : 'false',
-        gridPressed: viewSelected('grid') ? 'true' : 'false',
-        setList: setView('list'),
-        setGrid: setView('grid'),
-        listBg: viewSelected('list') ? 'var(--soft)' : 'transparent',
-        gridBg: viewSelected('grid') ? 'var(--soft)' : 'transparent',
-        listColor: viewSelected('list') ? 'var(--accent-text)' : 'var(--muted)',
-        gridColor: viewSelected('grid') ? 'var(--accent-text)' : 'var(--muted)',
       },
       results: {
         desktop: isDesktop,
-        dListCols: 'repeat(auto-fill,minmax(max(320px, calc((100% - 72px) / 4)),1fr))',
-        dTileMin: desktopDirectory ? '140px' : '96px',
-        listCols: desktopDirectory
-          ? 'repeat(auto-fill,minmax(max(340px, calc((100% - 84px) / 4)),1fr))'
-          : layout === 'tablet'
-            ? 'repeat(2,minmax(0,1fr))'
-            : 'minmax(0,1fr)',
-        listGap: desktopDirectory ? '6px 28px' : layout === 'tablet' ? '4px 20px' : '4px',
-        gridCols: desktopDirectory
-          ? 'repeat(auto-fill,minmax(140px,1fr))'
-          : layout === 'tablet'
-            ? 'repeat(auto-fill,minmax(120px,1fr))'
-            : 'repeat(3,minmax(0,1fr))',
-        isList: view === 'list', isGrid: view === 'grid', rows, resultsText, emptyTitle, emptyText,
+        layout, desktopDirectory, view, rows, resultsText, emptyTitle, emptyText,
         isEmpty: this.app.state.directoryLoadFailed || (!!d && shown.length === 0),
       },
     } as const;

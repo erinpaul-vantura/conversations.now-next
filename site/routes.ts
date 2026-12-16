@@ -21,24 +21,28 @@ export const appRoutes = [root, ...directRoutes];
 export const bookingUrl = 'https://cal.com/om-mistry-wri7fg/conversations.now';
 export const isLiveWidePath = (path: string) => path === root || path.startsWith(root + '/');
 
-type Handoff = { hoQr: boolean; hoPhrase?: string | null; draftKey?: string };
-type Context = { selId?: string | null; dirView?: boolean; from?: unknown; handoff?: Handoff } | null;
+type Context = {
+  selId?: string | null;
+  dirView?: boolean;
+  handoff?: { hoPhrase?: string | null; draftKey?: string };
+} | null;
 type Entry = { href: string; parent: string; context: Context };
-export type InitialRoute =
-  | { selId: null; dirView: true }
-  | { selId: string; dirView: false }
-  | { handoff: string; hoQr: boolean; hoPhrase?: string | null }
-  | { cPanel: { id: string; view: string; from: unknown } }
-  | { infoPage: string };
+type RoutePanel = {
+  selId?: string | null;
+  dirView?: boolean;
+  handoff?: string;
+  cPanel?: { id: string; view: string };
+  infoPage?: string;
+};
 
-export function resolveInitialRoute(path: string): InitialRoute | null {
+export function resolveInitialRoute(path: string): RoutePanel | null {
   path = path.replace(/\/$/, '') || '/';
   if (path === directory) return { selId: null, dirView: true };
   if (path === directoryAlias) return { selId: bookingId, dirView: false };
-  if (path === root + '/messages') return { handoff: 'live-wide', hoQr: true };
+  if (path === root + '/messages') return { handoff: 'live-wide' };
   const pieces = path.split('/').slice(1);
   if (pieces.length === 2 && pieces[0] === 'live-wide' && Object.hasOwn(agentViews, pieces[1])) {
-    return { cPanel: { id: 'live-wide', view: agentViews[pieces[1]], from: null } };
+    return { cPanel: { id: 'live-wide', view: agentViews[pieces[1]] } };
   }
   if (pieces.length === 1 && Object.hasOwn(siteViews, pieces[0])) return { infoPage: siteViews[pieces[0]] };
   return null;
@@ -73,14 +77,11 @@ export function createBrowserRoutes(browser: Window) {
   const read = () => {
     closing = false;
     let url = current(), path = pathOf(url.pathname), q = url.searchParams;
-    let panel: {
-      cPanel?: { id: string; view: string; from: unknown };
-      selId?: string | null; dirView?: boolean; handoff?: string; hoQr?: boolean; hoPhrase?: string | null; infoPage?: string;
-    } | null = resolveInitialRoute(path);
+    let panel = resolveInitialRoute(path);
     // Legacy links still open the same view; only explicit new navigation changes the URL.
     if ((path === root || path === directory || path === directoryAlias) && q.get('briefing') === 'live-wide') {
       if (q.get('handoff') === '1') panel = resolveInitialRoute(root + '/messages');
-      else if (legacyPages.includes(q.get('page') ?? '')) panel = { cPanel: { id: 'live-wide', view: 'p:' + q.get('page'), from: null } };
+      else if (legacyPages.includes(q.get('page') ?? '')) panel = { cPanel: { id: 'live-wide', view: 'p:' + q.get('page') } };
       else panel = null;
     }
     if ((path === directoryAlias && q.get('view') === 'all') || (!panel && path === root && q.get('view') === 'all')) {
@@ -95,25 +96,22 @@ export function createBrowserRoutes(browser: Window) {
     const context = entry && entry.href === url.href ? entry.context : null;
     const dirView = context?.dirView ?? (q.get('view') === 'all');
     const selId = panel?.cPanel || panel?.handoff ? 'live-wide' : context ? context.selId : state.vtDir ? null : 'live-wide';
-    if (panel?.cPanel && context?.from) panel.cPanel.from = context.from;
-    if (panel?.handoff && context?.handoff) {
-      panel.hoQr = context.handoff.hoQr;
-      panel.hoPhrase = drafts.get(context.handoff.draftKey!) || null;
-    }
-    return { selId, dirView, infoPage: null, cPanel: null, handoff: null, hoQr: false, hoPhrase: null, hoIn: false, ...panel };
+    const draftKey = panel?.handoff && context?.handoff?.draftKey;
+    const hoPhrase = draftKey ? drafts.get(draftKey) ?? null : null;
+    return { selId, dirView, infoPage: null, cPanel: null, handoff: null, hoPhrase, hoIn: false, ...panel };
   };
   const push = (pathname: string, context: Context = null, clearView = false) => {
     if (closing) return false;
     const url = current(), target = href(url, pathname, clearView);
     if (target.href === url.href) return false;
     if (context?.handoff) {
-      const { hoPhrase, hoQr } = context.handoff;
+      const { hoPhrase } = context.handoff;
       const draftKey = draftScope + ':' + ++nextDraft;
       if (hoPhrase) {
         drafts.set(draftKey, hoPhrase);
         if (drafts.size > 20) drafts.delete(drafts.keys().next().value!);
       }
-      context = { ...context, handoff: { hoQr, draftKey } };
+      context = { ...context, handoff: { draftKey } };
     }
     browser.history.pushState({ [key]: { href: target.href, parent: url.href, context } }, '', target.href);
     return true;

@@ -5,10 +5,7 @@ import type { Messages } from './messages';
 export function Handoff(dialog: ReturnType<Messages['view']>) {
   const { hoPanelRef, hoCloseRef } = dialog;
   const dialogStyle: Variables = {
-    '--wx-img': dialog.wx.img,
-    '--wx-bg': dialog.wx.bg,
-    '--wx-side': dialog.wx.side,
-    '--wx-menu': dialog.wx.menu,
+    ...dialog.wx,
     position: 'fixed',
     inset: '0',
     zIndex: '100',

@@ -113,18 +113,17 @@ export class Cards {
     const altAt = (i: number) => (br.alts && br.alts[i]) || `Card ${i + 1} of ${count}. Text description not added yet.`;
     return {
       lockOn:
-        !!(activeCard && br && br.preview != null && Math.min(this.app.state.cardIdx, Math.max(0, count - 1)) >= br.preview) &&
+        !!(activeCard && br && br.preview != null && ci >= br.preview) &&
         !this.app.state.dragging &&
         !this.app.state.fly,
       lockText: (br && br.lockText) || '',
       cardPosLabel: 'Card ' + (ci + 1) + ' of ' + count,
       cardOpenLabel: br ? `Card ${ci + 1} of ${count}: ${altAt(ci)} ${br.agents ? 'Open preview.' : 'Continue in Messages.'}` : '',
-      prevDisabled: ci === 0,
-      nextDisabled: ci >= count - 1,
-      prevOpacity: navOn && ci > 0 ? 1 : 0,
-      nextOpacity: navOn && ci < count - 1 ? 1 : 0,
-      prevPe: navOn && ci > 0 ? 'auto' : 'none',
-      nextPe: navOn && ci < count - 1 ? 'auto' : 'none',
+      navOn,
+      controls: [
+        { label: 'Previous card', side: 'left', disabled: ci === 0, move: () => this.stepCard(-1, count) },
+        { label: 'Next card', side: 'right', disabled: ci >= count - 1, move: () => this.stepCard(1, count) },
+      ],
       navTrans: reduceMotion ? 'none' : 'opacity .15s ease',
       navShow: (ev: React.SyntheticEvent) => {
         if (ev && ev.type === 'focus') this.cardFocused = true;
@@ -143,8 +142,6 @@ export class Cards {
           this.app.setState({ navVis: false });
         }
       },
-      prev: () => this.stepCard(-1, count),
-      next: () => this.stepCard(1, count),
       openCard: () => {
         if (this.swiped) {
           this.swiped = false;
@@ -206,14 +203,9 @@ export class Cards {
       // Entries without a briefing deck, like booking, get an empty one. Their carousel never renders.
       ...deck(this.app.state, br ?? { count: 0, pattern: '', alts: [] }, ci, this.cardW || 268, reduceMotion),
       onCardKey: (ev: React.KeyboardEvent) => {
-        if (ev.key === 'ArrowRight') {
-          ev.preventDefault();
-          this.stepCard(1, count);
-        }
-        if (ev.key === 'ArrowLeft') {
-          ev.preventDefault();
-          this.stepCard(-1, count);
-        }
+        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+        ev.preventDefault();
+        this.stepCard(ev.key === 'ArrowRight' ? 1 : -1, count);
       },
     } as const;
   }

@@ -5,13 +5,10 @@ import { chatEnd } from './bubbles';
 export class HeaderMotion {
   constructor(private readonly app: Controller) {}
   private nudged?: string;
-  private swapPending = false;
-  private pulseTimer?: number;
-  private pulseInterval?: number;
-  private headerTimer?: number;
+  private stopPulse?: () => void;
+  private stopNudge?: () => void;
   private bounceTimer?: number;
-  private nudgeTimer?: number;
-  private nudgeInterval?: number;
+  private keyboardFocus = false;
   readonly chevRef = createRef<HTMLSpanElement>();
   readonly hdrNameRef = createRef<HTMLSpanElement>();
   readonly hdrCtaRef = createRef<HTMLSpanElement>();
@@ -22,12 +19,8 @@ export class HeaderMotion {
     if (more !== !!this.app.state.chatMore) {
       this.app.setState({ chatMore: more });
       if (!more && el && el.scrollTop > 4) {
-        this.app.cancel(this.pulseTimer);
-        clearInterval(this.pulseInterval);
-        this.pulseTimer = this.app.delay(() => {
-          this.pulseDown();
-          this.pulseInterval = window.setInterval(this.pulseDown, 10000);
-        }, 400);
+        this.stopPulse?.();
+        this.stopPulse = this.repeat(this.pulseDown, 400);
       }
     }
   };
@@ -48,126 +41,74 @@ export class HeaderMotion {
     const o = this.app.state.hdrW;
     if (!o || o[0] !== w[0] || o[1] !== w[1] || (this.app.state.hdrCtaS || 1) !== s) this.app.setState({ hdrW: w, hdrCtaS: s });
   };
+  private bounce(el: Element, translate: string, duration: number, offset?: number) {
+    el.animate([{ translate: '0 0' }, { translate, offset }, { translate: '0 0' }], {
+      duration, easing: 'cubic-bezier(.4,0,.2,1)',
+    });
+  }
   private pulseDown = () => {
-    if (this.app.state.handoff) return;
-    if (document.hidden || this.app.reducedMotion()) return;
-    if (this.app.state.chatMore) document.querySelectorAll<HTMLElement>('[data-vt-down]').forEach(b => {
-      const el = b.querySelector('svg');
-      if (!el || !el.animate || !b.offsetParent) return;
-      el.animate([{ translate: '0 0' }, { translate: '0 3px', offset: 0.4 }, { translate: '0 0' }], {
-        duration: 800,
-        easing: 'cubic-bezier(.4,0,.2,1)',
-      });
-    });
-    document.querySelectorAll<HTMLElement>('[data-vt-go="true"]').forEach(b => {
-      const el = b.querySelector('svg:last-of-type');
-      if (!el || !el.animate || !b.offsetParent) return;
-      el.animate([{ translate: '0 0' }, { translate: '3px 0', offset: 0.4 }, { translate: '0 0' }], {
-        duration: 800,
-        easing: 'cubic-bezier(.4,0,.2,1)',
-      });
-    });
-  };
-  private bounceChevron = () => {
-    const el = this.chevRef.current;
-    if (el && el.animate)
-      el.animate([{ translate: '0 0' }, { translate: '3px 0' }, { translate: '0 0' }], {
-        duration: 700,
-        easing: 'cubic-bezier(.4,0,.2,1)',
-      });
-  };
-  private headerHeld = () => this.app.state.pillHover || this.app.state.pillFocus;
-  private returnHeader = (delay: number) => {
-    this.app.cancel(this.headerTimer);
-    this.headerTimer = this.app.delay(() => {
-      if (this.headerHeld()) {
-        this.swapPending = true;
-        return;
-      }
-      this.swapPending = false;
-      this.app.setState({ hdrSwap: false });
-    }, delay);
-  };
-  private resumeHeader = () => {
-    if (this.swapPending || this.app.state.hdrSwap) this.returnHeader(1200);
-    this.restartCycle();
-  };
-  restartCycle = () => {
-    this.app.cancel(this.nudgeTimer);
-    clearInterval(this.nudgeInterval);
-    this.app.cancel(this.pulseTimer);
-    clearInterval(this.pulseInterval);
-    this.nudgeTimer = this.app.delay(() => {
-      this.nudge();
-      this.nudgeInterval = window.setInterval(this.nudge, 10000);
-    }, 10000);
-    this.pulseTimer = this.app.delay(() => {
-      this.pulseDown();
-      this.pulseInterval = window.setInterval(this.pulseDown, 10000);
-    }, 7000);
+    if (this.app.state.handoff || document.hidden || this.app.reducedMotion()) return;
+    for (const button of document.querySelectorAll<HTMLElement>('[data-vt-down], [data-vt-go="true"]')) {
+      const down = button.hasAttribute('data-vt-down');
+      if (!button.offsetParent || (down && !this.app.state.chatMore)) continue;
+      const arrow = button.querySelector('svg:last-of-type');
+      if (arrow) this.bounce(arrow, down ? '0 3px' : '3px 0', 800, 0.4);
+    }
   };
   private nudge = () => {
-    const el = this.chevRef.current;
-    if (
-      !el ||
-      document.hidden ||
-      this.app.state.handoff ||
-      this.headerHeld() ||
-      this.app.state.hdrSwap ||
-      this.app.reducedMotion()
-    )
-      return;
-    this.app.setState({ hdrSwap: true });
-    this.app.cancel(this.bounceTimer);
-    this.bounceTimer = this.app.delay(this.bounceChevron, 650);
-    this.returnHeader(5300);
+    const { handoff, pillHover } = this.app.state;
+    if (!this.chevRef.current || document.hidden || handoff || pillHover || this.keyboardFocus || this.app.reducedMotion()) return;
+    this.bounceTimer = this.app.delay(() => {
+      if (this.chevRef.current) this.bounce(this.chevRef.current, '3px 0', 700);
+    }, 650);
+  };
+  private repeat(action: () => void, initialDelay: number) {
+    let interval: number | undefined;
+    const timer = this.app.delay(() => {
+      action();
+      interval = window.setInterval(action, 10000);
+    }, initialDelay);
+    return () => {
+      this.app.cancel(timer);
+      clearInterval(interval);
+    };
+  }
+  restartCycle = (nudgeDelay = 10000, pulseDelay = 7000) => {
+    this.stopNudge?.();
+    this.stopPulse?.();
+    this.stopNudge = this.repeat(this.nudge, nudgeDelay);
+    this.stopPulse = this.repeat(this.pulseDown, pulseDelay);
   };
   update() {
-    const nudgeKey = this.app.state.data ? (this.app.state.selId || 'default') + ':' + this.app.layout() : null;
-    if (nudgeKey && nudgeKey !== this.nudged) {
-      this.nudged = nudgeKey;
-      this.app.cancel(this.nudgeTimer);
-      clearInterval(this.nudgeInterval);
-      this.app.cancel(this.headerTimer);
-      this.app.cancel(this.bounceTimer);
-      this.swapPending = false;
-      if (this.app.state.hdrSwap) this.app.setState({ hdrSwap: false });
-      this.nudgeTimer = this.app.delay(() => {
-        this.nudge();
-        this.nudgeInterval = window.setInterval(this.nudge, 10000);
-      }, 3000);
-      this.app.cancel(this.pulseTimer);
-      clearInterval(this.pulseInterval);
-      this.pulseTimer = this.app.delay(() => {
-        this.pulseDown();
-        this.pulseInterval = window.setInterval(this.pulseDown, 10000);
-      }, 10000);
-    }
+    const { data, selId } = this.app.state;
+    const key = (selId || 'default') + ':' + this.app.layout();
+    if (!data || key === this.nudged) return;
+    this.nudged = key;
+    this.app.cancel(this.bounceTimer);
+    this.keyboardFocus = false;
+    this.restartCycle(3000, 10000);
   }
   dispose() {
-    clearInterval(this.nudgeInterval);
-    clearInterval(this.pulseInterval);
+    this.stopNudge?.();
+    this.stopPulse?.();
   }
-  view(isDesktop: boolean) {
+  view() {
     const reducedMotion = this.app.reducedMotion(),
       on = !reducedMotion && !!this.app.state.pillHover;
     const fadeOut = 'opacity .35s ease, transform .35s ease';
     const fadeIn = 'opacity .5s ease .35s, transform .6s cubic-bezier(.2,.8,.2,1) .35s';
     return {
-      chevRef: this.chevRef, pillTitle: isDesktop ? 'Get started' : '',
+      chevRef: this.chevRef,
       pillEnter: () => {
         if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) this.app.setState({ pillHover: true });
       },
-      pillLeave: () => this.app.setState({ pillHover: false }, this.resumeHeader),
+      pillLeave: () => this.app.setState({ pillHover: false }, this.restartCycle),
       pillFocus: (ev: React.FocusEvent<HTMLElement>) => {
-        let kb = true;
-        try {
-          kb = ev.currentTarget.matches(':focus-visible');
-        } catch {}
-        if (kb) this.app.setState({ pillFocus: true });
+        this.keyboardFocus = ev.currentTarget.matches(':focus-visible');
       },
       pillBlur: () => {
-        if (this.app.state.pillFocus) this.app.setState({ pillFocus: false }, this.resumeHeader);
+        if (this.keyboardFocus) this.restartCycle();
+        this.keyboardFocus = false;
       },
       hdrNameO: on ? 0 : 1,
       hdrCtaTf: (this.app.state.hdrCtaS || 1) < 1 ? 'scale(' + this.app.state.hdrCtaS.toFixed(3) + ')' : 'none',
@@ -193,10 +134,6 @@ export class HeaderMotion {
         const reducedMotion = this.app.reducedMotion();
         el.scrollTo({ top: chatEnd(el), behavior: reducedMotion ? 'auto' : 'smooth' });
       },
-      cmpArrowBg: this.app.state.cmpHover ? 'var(--accent)' : 'color-mix(in srgb, var(--ink) 16%, transparent)',
-      cmpArrowInk: this.app.state.cmpHover ? '#FFFFFF' : 'var(--ink2)',
-      cmpEnter: () => this.app.setState({ cmpHover: true }),
-      cmpLeave: () => this.app.setState({ cmpHover: false }),
     } as const;
   }
 }

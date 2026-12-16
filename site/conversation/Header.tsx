@@ -9,7 +9,7 @@ export function Header(header: Chat['header']) {
     <header
       style={{
         position: 'absolute', top: '0', left: '0', right: '0', zIndex: '3', pointerEvents: 'none', display: 'grid',
-        gridTemplateColumns: desktop ? '96px minmax(0,1fr) 96px' : header.hdrCols, alignItems: 'start', gap: desktop ? '12px' : '8px',
+        gridTemplateColumns: header.hdrCols, alignItems: 'start', gap: desktop ? '12px' : '8px',
         boxSizing: desktop ? 'border-box' : undefined, height: desktop ? '110px' : undefined,
         padding: desktop ? '6px 16px 0' : `${header.mHdrTop} ${header.mHdrX} 12px`,
       }}>
@@ -18,13 +18,11 @@ export function Header(header: Chat['header']) {
         <div style={{ position: 'absolute', inset: '0', opacity: 'var(--tint-fade, 1)', background: tint('bottom', 'bg') }} />
       </div>
       {desktop ? (
-        <div onMouseEnter={toggle.edgeIn} onMouseLeave={toggle.edgeOut} style={{ pointerEvents: 'auto', display: 'flex', alignSelf: 'start' }}>
-          {toggle.sideHid && (
-            <button type="button" onClick={toggle.sideToggle} onFocus={toggle.edgeIn} onBlur={toggle.edgeOut} aria-label={toggle.sideToggleLabel}
-              aria-expanded={toggle.sideExpanded} title={toggle.sideToggleTitle} className="vt-hover-control vt-press-field vt-focus-ring"
-              style={{
-                opacity: toggle.sideBtnOp, pointerEvents: toggle.sideBtnPe, transition: toggle.edgeTrans, flex: 'none', ...iconButton,
-              }}>
+        <div style={{ pointerEvents: 'auto', display: 'flex', alignSelf: 'start' }}>
+          {toggle.hidden && (
+            <button type="button" onClick={toggle.sideToggle} aria-label="Show sidebar" aria-expanded={false}
+              title={'Show sidebar (\u2318\\)'} className="vt-hover-control vt-press-field vt-focus-ring"
+              style={{ pointerEvents: 'auto', transition: toggle.transition, flex: 'none', ...iconButton }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round"
                 strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="4.5" width="18" height="15" rx="3.5" />

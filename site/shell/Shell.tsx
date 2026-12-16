@@ -1,14 +1,13 @@
 import type { Variables } from '@/site/content';
 import type { Controller } from '@/site/controller';
-import { Sidebar } from '@/site/directory/Sidebar';
+import { Sidebar, sidebarStyle } from '@/site/directory/Sidebar';
 import { Directory } from '@/site/directory/Directory';
-import { EmptyConversation } from '@/site/directory/EmptyConversation';
 import { Companion } from '@/site/information/Companion';
 import { Platform } from '@/site/information/Platform';
 import { Conversation } from '@/site/conversation/Conversation';
 import { Handoff } from '@/site/handoff/Handoff';
 
-export function Shell({ frame, sidebar, directory, conversation, companion, platform, handoff, empty }: ReturnType<Controller['view']>) {
+export function Shell({ frame, sidebar, directory, conversation, companion, platform, handoff }: ReturnType<Controller['view']>) {
   const { dMainRef } = frame, { sideStripRef } = sidebar;
   const viewportStyle: Variables = {
     position: 'relative',
@@ -22,12 +21,7 @@ export function Shell({ frame, sidebar, directory, conversation, companion, plat
   const surfaceStyle: Variables = {
     isolation: 'isolate',
     transition: 'none',
-    '--wx-img': frame.wx.img,
-    '--wx-bg': frame.wx.bg,
-    '--wx-side': frame.wx.side,
-    '--wx-react': frame.wx.react,
-    '--wx-toast': frame.wx.toast,
-    '--wx-menu': frame.wx.menu,
+    ...frame.wx,
     width: frame.appW,
     zoom: frame.appZoom,
     minHeight: frame.contentMinH,
@@ -37,16 +31,7 @@ export function Shell({ frame, sidebar, directory, conversation, companion, plat
     borderRadius: '0',
     overflow: 'clip',
   };
-  const stripStyle: Variables = {
-    '--side': sidebar.dirSide,
-    flex: 'none',
-    width: sidebar.sideW,
-    marginLeft: sidebar.sideML,
-    visibility: sidebar.sideVis,
-    transition: sidebar.sideTrans,
-    background: 'var(--side)',
-    borderRight: '1px solid var(--line)',
-  };
+  const detail = companion ? <Companion {...companion} /> : conversation && <Conversation {...conversation} />;
   return (
     <>
       {frame.bootShow && (
@@ -66,7 +51,7 @@ export function Shell({ frame, sidebar, directory, conversation, companion, plat
               <div style={{ display: 'flex', flexDirection: 'column', height: frame.appMinH }}>
                 <div style={{ flex: 'none', height: '12px', display: 'flex' }}>
                   <div ref={sideStripRef}
-                    style={stripStyle} />
+                    style={sidebarStyle(sidebar)} />
                   <div style={{ flex: '1' }} />
                 </div>
                 <div style={{ flex: '1', minHeight: '0', display: 'flex' }}>
@@ -77,9 +62,12 @@ export function Shell({ frame, sidebar, directory, conversation, companion, plat
                       overscrollBehavior: 'none', scrollbarWidth: 'thin', scrollbarColor: 'var(--line) transparent',
                       background: 'var(--bg)', marginTop: '-12px', paddingTop: '12px', position: 'relative',
                     }}>
-                    {companion && <Companion {...companion} />}
-                    {conversation && <Conversation {...conversation} />}
-                    {empty && <EmptyConversation />}
+                    {detail || (
+                      <section className="sr-only">
+                        <h2>Welcome to conversations.now</h2>
+                        <p>Start a conversation with a creator or brand you follow. Choose a conversation from the directory on the left.</p>
+                      </section>
+                    )}
                   </main>
                 </div>
               </div>
@@ -87,8 +75,7 @@ export function Shell({ frame, sidebar, directory, conversation, companion, plat
             {!frame.desktop && (
               <>
                 {frame.showingList && <Directory directory={directory} frame={frame} />}
-                {companion && <Companion {...companion} />}
-                {conversation && <Conversation {...conversation} />}
+                {detail}
               </>
             )}
             {platform && <Platform {...platform} />}

@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import { iconButton, tintedGlass } from '../shell/controls';
 import { tint } from '@/site/shell/fades';
 import type { Chat } from './conversationView';
 
 export function Composer(composer: Chat['composer']) {
+  const [highlight, setHighlight] = useState(false);
   const { desktop } = composer;
   return (
     <div data-vt-plus="1"
@@ -33,8 +35,9 @@ export function Composer(composer: Chat['composer']) {
           </svg>
         </button>
         <div style={{ display: 'flex', alignItems: 'center' }}>
-          <button type="button" onClick={composer.start} onMouseEnter={composer.cmpEnter} onMouseLeave={composer.cmpLeave} onFocus={composer.cmpEnter}
-            onBlur={composer.cmpLeave} aria-label={composer.askLabel}
+          <button type="button" onClick={composer.start} aria-label={composer.askLabel}
+            onMouseEnter={() => setHighlight(true)} onMouseLeave={() => setHighlight(false)}
+            onFocus={() => setHighlight(true)} onBlur={() => setHighlight(false)}
             className="vt-hover-border vt-press-light vt-focus-ring"
             style={{
               flex: '1', minWidth: '0', height: '40px', display: 'flex', alignItems: 'center', gap: '8px', padding: '0 4px 0 16px',
@@ -48,15 +51,10 @@ export function Composer(composer: Chat['composer']) {
                 color: 'var(--muted)',
               }}>
               {composer.ask}
-              <span aria-hidden="true" data-vt-caret="1"
-                style={{
-                  display: 'none', animation: 'vtCaret 1.1s steps(1) infinite', flex: 'none', width: '2px', height: '20px', marginLeft: '2px',
-                  borderRadius: '1px', background: 'var(--accent)',
-                }} />
             </span>
-            <span aria-hidden="true"
+            <span aria-hidden="true" className={highlight ? 'composer-arrow active' : 'composer-arrow'}
               style={{
-                flex: 'none', width: '32px', height: '32px', borderRadius: '50%', background: composer.cmpArrowBg, color: composer.cmpArrowInk,
+                flex: 'none', width: '32px', height: '32px', borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 transition: 'background-color .3s ease, color .3s ease',
               }}>

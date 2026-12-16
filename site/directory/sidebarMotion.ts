@@ -137,19 +137,8 @@ export class SidebarMotion {
         onSideReset: () => this.setSideW(388),
       },
       toggle: {
-        sideExpanded: hidden ? 'false' : 'true',
-        sideHid: hidden,
-        sideBtnOp: hidden || this.app.state.edgeHover ? 1 : 0,
-        sideBtnPe: hidden || this.app.state.edgeHover ? 'auto' : 'none',
-        edgeTrans: reducedMotion ? 'none' : 'opacity .2s ease, transform .28s cubic-bezier(.2,.8,.2,1)',
-        edgeIn: () => {
-          if (!this.app.state.edgeHover) this.app.setState({ edgeHover: true });
-        },
-        edgeOut: () => {
-          if (this.app.state.edgeHover) this.app.setState({ edgeHover: false });
-        },
-        sideToggleLabel: hidden ? 'Show sidebar' : 'Hide sidebar',
-        sideToggleTitle: (hidden ? 'Show sidebar' : 'Hide sidebar') + ' (⌘\\)',
+        hidden,
+        transition: reducedMotion ? 'none' : 'opacity .2s ease, transform .28s cubic-bezier(.2,.8,.2,1)',
         sideToggle: this.toggleSide,
       },
     } as const;

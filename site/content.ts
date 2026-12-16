@@ -22,7 +22,7 @@ export type Entry = {
   briefing: Card;
   flow: { opener: string[]; branches: Branch[]; cards: Record<string, Card>; cta: string };
   messaging: { verified?: boolean; destination?: string; display?: string; startText?: string };
-  wallpaper: { src: string; tint: string; side: string; react: string; toast: string; menu: string };
+  wallpaper: { src: string; tint: string; side: string; react: string; menu: string };
   companion: {
     brand: string; purpose: string; operator: string; operatorUrl?: string; scope: string; automatedNote: string;
     vars: Record<string, string>; draftLabel?: string; drafts?: Record<string, Draft>;
@@ -34,7 +34,7 @@ export type Content = {
   categories: { id: string; name: string }[];
   icons: Record<string, { src: string }>;
   platform: {
-    name: string; tagline: string; operator: string; operatorUrl: string; draftLabel: string; drafts: Record<string, Draft>;
+    name: string; operator: string; operatorUrl: string; draftLabel: string; drafts: Record<string, Draft>;
     agentTemplates: Record<string, Draft>; privacyRequests?: { label: string; href: string };
   };
 };
@@ -104,4 +104,15 @@ export function splitTitle(title: string) {
 export function iconUrl(data: Content, entry: Entry) {
   const src = data.icons[entry.iconKey]?.src;
   return src ? 'url("' + src + '")' : 'none';
+}
+
+export function wallpaperStyle(entry?: Entry): Variables {
+  const wall = entry?.wallpaper;
+  return wall ? {
+    '--wx-img': `url("${wall.src}")`,
+    '--wx-bg': wall.tint,
+    '--wx-side': wall.side,
+    '--wx-react': wall.react,
+    '--wx-menu': wall.menu,
+  } : {};
 }

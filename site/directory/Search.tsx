@@ -10,7 +10,7 @@ export function Search(search: DirectoryModel['search']) {
         minWidth: desktop ? '0' : undefined, height: desktop ? '40px' : undefined,
       }}>
       <label htmlFor={desktop ? 'vt-q' : 'vt-mq'}
-        style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+        className="sr-only">
         Search by name or topic
       </label>
       <svg width={desktop ? '16' : '17'} height={desktop ? '16' : '17'} viewBox="0 0 24 24" fill="none" stroke="currentColor"
