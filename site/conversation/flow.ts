@@ -107,6 +107,8 @@ export function transcript(app: Controller, e: Entry) {
   const replies = choices.map(({ label, step, phrase, primary, shimmer }, i) => {
     const style: CSSProperties = {
       font: 'inherit',
+      // Always set, so React never removes a longhand next to the `font` shorthand.
+      fontWeight: primary ? 600 : 'inherit',
       fontSize: '17px',
       lineHeight: '22px',
       letterSpacing: '-0.02em',
@@ -135,7 +137,7 @@ export function transcript(app: Controller, e: Entry) {
         ? 'opacity .2s ease'
         : `opacity .35s ease ${i * 110}ms, transform .55s cubic-bezier(.32,.72,0,1) ${i * 110}ms, background-color .15s ease, color .15s ease`,
       ...(primary
-        ? { gap: '6px', paddingRight: '14px', backgroundColor: 'var(--accent)', color: '#FFFFFF', fontWeight: 600, boxShadow: 'none' }
+        ? { gap: '6px', backgroundColor: 'var(--accent)', color: '#FFFFFF', boxShadow: 'none' }
         : {}),
     };
     return {
