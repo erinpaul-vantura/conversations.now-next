@@ -30,12 +30,10 @@ async function verifyRoutes(page) {
   // Verify /live-wide/t works normally and rejects mismatched ?flow=
   await page.goto(base + '/live-wide/t');
   await page.locator('#h').waitFor();
+  await page.waitForFunction(() => document.getElementById('h')?.textContent === 'Live Wide');
   if (flow.end.type === 'text') {
-    await page.waitForFunction(() => document.getElementById('h')?.textContent === 'Text Live Wide');
     const smsHref = await page.locator('a.primary').getAttribute('href');
     assert.ok(smsHref?.startsWith('sms:' + flow.end.number), 'unexpected sms href: ' + smsHref);
-  } else {
-    await page.waitForFunction(() => document.getElementById('h')?.textContent === 'Live Wide');
   }
 
   await page.goto(base + '/live-wide/t?flow=conversations-now');

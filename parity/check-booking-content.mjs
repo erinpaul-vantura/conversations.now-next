@@ -151,7 +151,7 @@ for (const client of clients.widgetClients) {
   assert.ok(loaderJs.includes('/' + client.id + '/widget'), 'loader missing runner path for ' + client.id)
   const runnerHtml = adapterMod.renderWidgetRunnerHtml(client)
   assert.ok(runnerHtml.includes('/' + client.id + '/widget-flow.json') && runnerHtml.includes('/' + client.id + '/t'))
-  const targetHtml = adapterMod.renderWidgetTargetHtml(client)
+  const targetHtml = adapterMod.renderWidgetTargetHtml(client, process.cwd())
   assert.ok(targetHtml.includes('/' + client.id + '/widget-flow.json'))
 }
 

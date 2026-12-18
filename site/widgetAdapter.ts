@@ -230,37 +230,69 @@ export function renderWidgetRunnerHtml(client: Client) {
 `;
 }
 
-export function renderWidgetTargetHtml(client: Client) {
+export function renderWidgetTargetHtml(client: Client, rootDir = process.cwd()) {
+  const flow = buildWidgetFlow(client, rootDir);
   const config = {
     id: client.id,
     flowUrl: '/' + client.id + '/widget-flow.json',
   };
   const safeTitle = client.title.replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]!));
+  const scheme = flow.theme.scheme ?? 'wall';
+  const accent = flow.theme.accent ?? '#2E90FF';
+  const tint = flow.theme.tint ?? (scheme === 'light' ? 'transparent' : 'rgba(30,17,13,0.26)');
+  const wall = flow.theme.wallpaper ? `url("${encodeURI(flow.theme.wallpaper)}")` : 'none';
+  const avatarBg = flow.theme.avatar ? `background-image:url("${encodeURI(flow.theme.avatar)}")` : '';
   return `<!doctype html>
-<html lang="en">
+<html lang="en" data-scheme="${scheme}" style="--base:${client.color};--accent:${accent};--tint:${tint};--wall:${wall}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<title>${safeTitle}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="${client.color}">
+<meta name="color-scheme" content="${scheme === 'light' ? 'light' : 'dark'}">
+<title>${safeTitle} · conversations.now</title>
 <style>
-:root{--accent:#0A7CFF;--bg:#fff;--ink:#111318;--muted:#6B717C;--card:#F2F3F5}
-@media (prefers-color-scheme:dark){:root{--bg:#1E1E1E;--ink:#F5F5F5;--muted:#9A9A9A;--card:#2A2A2A}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.4 'SF Pro Text',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
-main{width:min(380px,100% - 32px);text-align:center}
-h1{font-size:22px;margin:0 0 6px}
-p{color:var(--muted);margin:0 0 20px}
-.btn,button{box-sizing:border-box;font:inherit;border-radius:12px;padding:12px 16px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);cursor:pointer;text-decoration:none;display:block;width:100%;margin-top:10px}
-.btn.primary{background:var(--accent);color:#fff}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+:root{--accent:#2E90FF;--ink:#F3F4F6;--ink2:#DEE0E4;--muted:#A8ACB3;--field:rgba(255,255,255,.12);--field-hover:rgba(255,255,255,.18);--line:rgba(255,255,255,.14);--tint:rgba(30,17,13,.26);--base:#141414;--wall:none}
+[data-scheme=light]{--accent:#0A7CFF;--ink:#111318;--ink2:#30343B;--muted:#6B717C;--field:rgba(17,19,24,.06);--field-hover:rgba(17,19,24,.1);--line:rgba(17,19,24,.09);--tint:transparent;--base:#FFFFFF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:var(--base);color:var(--ink);font-family:'SF Pro Text',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+.wall{position:fixed;inset:0;z-index:0;background:linear-gradient(var(--tint),var(--tint)),var(--wall) center top/cover no-repeat var(--base)}
+.page{position:relative;z-index:1;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(40px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+main{margin:auto 0;width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.av{width:96px;height:96px;border-radius:50%;background:var(--field) center/104% 104% no-repeat;box-shadow:0 8px 24px rgba(0,0,0,.22);display:grid;place-items:center;font-weight:600;font-size:28px;color:#fff}
+.av.txt{background:var(--accent)}
+h1{margin:16px 0 0;font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
+.sub{margin:8px 0 0;font-size:15px;line-height:1.45;color:var(--ink2);text-wrap:balance}
+.actions{margin-top:26px;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;padding:0 24px;border:0;border-radius:26px;font:inherit;font-size:17px;font-weight:600;letter-spacing:-.015em;text-decoration:none;cursor:pointer;transition:filter .15s,transform .15s}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.primary:active{transform:scale(.98)}
+.btn:disabled{background:color-mix(in srgb,var(--accent) 35%,var(--field));color:rgba(255,255,255,.75);box-shadow:none;cursor:not-allowed}
+.secondary{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.copy{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border:0;border-radius:999px;background:var(--field);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:inset 0 0 0 .5px var(--line);color:var(--ink2);font:inherit;font-size:14px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:background .15s,transform .15s}
+.copy:hover{background:var(--field-hover);color:var(--ink)}
+.copy:active{transform:scale(.97)}
+.copy+textarea{width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font:inherit;font-size:13px}
+#disclosure{margin-top:28px;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.legal{margin:0;font-size:12px;line-height:1.45;color:var(--muted)}
+.links{font-size:13px;color:var(--ink2)}
+.links a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink2) 45%,transparent)}
+.links a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
-<main>
-  <h1 id="h">One moment…</h1>
-  <p id="p"></p>
-  <div id="a"></div>
-</main>
+<div class="wall" aria-hidden="true"></div>
+<div class="page">
+  <main>
+    <span class="av" id="av" aria-hidden="true" style="${avatarBg}"></span>
+    <h1 id="h">${safeTitle}</h1>
+    <p class="sub" id="p"></p>
+    <div class="actions" id="a"></div>
+  </main>
+  <footer id="disclosure"></footer>
+</div>
 <script>window.__VTW_CONFIG__=${safeInlineJson(config)};</script>
 <script type="module" src="/widget/target.js"></script>
 </body>
