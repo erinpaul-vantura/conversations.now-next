@@ -9,7 +9,7 @@ const ts = createRequire(import.meta.url)('typescript')
 const mod = (file, deps = {}) => {
   const exports = {}
   const code = ts.transpileModule(readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText
-  vm.runInNewContext(code, { exports, require: n => deps[n] ?? {}, window: { innerWidth: 1200 }, fetch: globalThis.fetch, URL, process: { env: {} }, Set })
+  vm.runInNewContext(code, { exports, require: n => deps[n] ?? {}, window: { innerWidth: 1200 }, fetch: globalThis.fetch, URL, process: { env: process.env }, Set })
   return exports
 }
 let missing = null
@@ -49,9 +49,11 @@ function checkCards(entry) {
   }
 }
 
-const plain = await content.loadContent(signal)
 const companions = [...clients.clients].filter(c => c.id !== clients.bookingId).map(c => c.id)
-assert.deepEqual([...plain.entries.map(e => e.id)], companions)
+if (companions.length) {
+  const plain = await content.loadContent(signal)
+  assert.deepEqual([...plain.entries.map(e => e.id)], companions)
+}
 const data = await content.loadContent(signal, true)
 assert.deepEqual([...data.entries.map(e => e.id)], [clients.bookingId, ...companions])
 const routes = mod('site/routes.ts', { './clients': clients })
@@ -81,7 +83,7 @@ for (const client of clients.clients) {
     assert.equal(panel.cPanel?.view ?? (panel.handoff && 'messages'), view)
   }
 }
-for (const id of data.featured) assert.ok(data.entries.some(entry => entry.id === id), 'unknown featured id ' + id)
+for (const id of data.featured) assert.ok(clients.allClientIds.has(id), 'unknown featured id ' + id)
 const entry = data.entries.find(e => e.id === clients.bookingId)
 assert.ok(entry.wallpaper.src.startsWith('/booking-chat/assets/'))
 
@@ -101,10 +103,12 @@ entry.flow.branches.forEach((b, i) => {
 assert.deepEqual([...entry.flow.branches.map(b => b.key)], ['how', 'what', 'fit', 'cost'])
 assert.equal(options, 11)
 
-for (const client of clients.clients) {
-  missing = client.content
-  const fallback = await content.loadContent(signal, true)
-  assert.deepEqual([...fallback.entries.map(e => e.id)], [...data.entries.filter(e => e.id !== client.id).map(e => e.id)])
+if (clients.clients.length > 1) {
+  for (const client of clients.clients) {
+    missing = client.content
+    const fallback = await content.loadContent(signal, true)
+    assert.deepEqual([...fallback.entries.map(e => e.id)], [...data.entries.filter(e => e.id !== client.id).map(e => e.id)])
+  }
 }
 
 // Validate embeddable widget adapter for every widget-enabled client.

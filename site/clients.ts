@@ -58,20 +58,21 @@ export type Client = {
   revalidateFolder?: string;
 };
 
+function parseSlugList(value?: string) {
+  return (value ?? '').split(',').map(s => s.trim()).filter(Boolean);
+}
+
 // Comma-separated list of client slugs allowed to launch live SMS (e.g. "live-wide,acme").
 // Also honors the legacy NEXT_PUBLIC_LIVE_WIDE_MESSAGING=verified flag for live-wide.
+const verifiedSlugs = parseSlugList(process.env.NEXT_PUBLIC_VERIFIED_CLIENTS);
 function isMessagingVerified(id: string) {
-  const verified = (process.env.NEXT_PUBLIC_VERIFIED_CLIENTS ?? '')
-    .split(',')
-    .map(s => s.trim())
-    .filter(Boolean);
-  if (verified.includes(id)) return true;
+  if (verifiedSlugs.includes(id)) return true;
   return id === 'live-wide' && process.env.NEXT_PUBLIC_LIVE_WIDE_MESSAGING === 'verified';
 }
 
 // Single source of truth for registered clients. Unfeatured clients appear in the order listed here.
 // New clients should place their files in `public/<id>/content.json` and add one entry below.
-export const clients: Client[] = [
+const allClients: Client[] = [
   {
     id: 'conversations-now',
     title: 'conversations.now',
@@ -138,17 +139,34 @@ const reserved = new Set([
   'directory', 'about', 'terms', 'privacy', 'contact', 'book', 'book-a-call',
   'creators', 'livewide', 'assets', 'booking-chat', 'api', 'widget', 't',
 ]);
+const registeredIds = new Set<string>();
 let homeCount = 0;
-for (const client of clients) {
+for (const client of allClients) {
   const { id } = client;
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || reserved.has(id)) throw new Error('Invalid or duplicate client id: ' + id);
   reserved.add(id);
+  registeredIds.add(id);
   if (client.home) {
     homeCount++;
     if (client.companionPages) throw new Error('Home client cannot also enable companionPages: ' + id);
   }
 }
 if (homeCount > 1) throw new Error('At most one client may own the homepage');
+
+// Optional comma-separated list of active client slugs (e.g. "live-wide,acme").
+// Unset or blank enables every registered client; the home client stays enabled automatically.
+const rawEnabled = process.env.NEXT_PUBLIC_ENABLED_CLIENTS;
+const enabledSlugs = rawEnabled?.trim() ? parseSlugList(rawEnabled) : null;
+for (const slug of enabledSlugs ?? []) {
+  if (!registeredIds.has(slug)) throw new Error('Unknown client slug in NEXT_PUBLIC_ENABLED_CLIENTS: ' + slug);
+}
+for (const slug of verifiedSlugs) {
+  if (!registeredIds.has(slug)) throw new Error('Unknown client slug in NEXT_PUBLIC_VERIFIED_CLIENTS: ' + slug);
+}
+
+const enabledSet = enabledSlugs ? new Set(enabledSlugs) : null;
+export const clients: Client[] = enabledSet ? allClients.filter(c => c.home || enabledSet.has(c.id)) : allClients;
+export const allClientIds = registeredIds;
 
 export const homeClient = clients.find(c => c.home);
 export const defaultClient = clients.find(c => c.defaultFallback) ?? clients.find(c => !c.home) ?? clients[0];
