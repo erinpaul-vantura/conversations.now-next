@@ -5,7 +5,7 @@ const ua = navigator.userAgent;
 const inApp = /Instagram|FBAN|FBAV|LinkedInApp/.test(ua);
 const phone = !inApp && (/iPhone|iPod|Android/.test(ua) || (apple && navigator.maxTouchPoints > 1));
 
-function qr(url: string, caption: string, hasLink = false) {
+function qr(payload: string, caption: string, hasLink = false, fallbackUrl?: string) {
   const box = el('div', 'qr'), hint = el('p', 'cap', caption);
   const image = byId('av').style.backgroundImage;
   if (image) {
@@ -13,9 +13,10 @@ function qr(url: string, caption: string, hasLink = false) {
     logo.style.backgroundImage = image;
     box.append(logo);
   }
-  import('./qr').then(module => module.draw(box, new URL(url).href)).catch(() => {
+  const encoded = /^https?:\/\//i.test(payload) ? new URL(payload).href : payload;
+  import('./qr').then(module => module.draw(box, encoded)).catch(() => {
     if (hasLink) box.remove();
-    else box.replaceWith(link('Open link', url));
+    else box.replaceWith(link('Open link', fallbackUrl ?? payload));
     hint.textContent = 'QR code unavailable';
   });
   return [box, hint];
@@ -66,7 +67,7 @@ export function handoff(flow: Flow) {
         logo.removeAttribute('id');
         body.replaceChildren(logo, el('h2', '', theme.name), link('Continue in Messages', inApp ? target.href : sms(end)));
       } else {
-        body.replaceChildren(...qr(target.href, 'Scan to text from your phone'));
+        body.replaceChildren(...qr('SMSTO:' + end.number + ':' + end.phrase, 'Scan to text from your phone', false, target.href));
         if (apple) body.append(link(label, sms(end)));
       }
     } else if (end.type === 'demo') {
