@@ -68,12 +68,10 @@ export function Handoff(dialog: ReturnType<Messages['view']>) {
                         boxShadow: '0 0 2px rgba(0,0,0,0.12), 0 0 8px rgba(0,0,0,0.14)',
                       }} />
                   </a>
-                  {dialog.showQr && (
-                    <p
-                      style={{ margin: '-10px 0 0', fontSize: '14px', fontWeight: '500', lineHeight: '1.35', color: 'var(--ink2)' }}>
-                      Scan to text from your phone
-                    </p>
-                  )}
+                  <p
+                    style={{ margin: '-10px 0 0', fontSize: '14px', fontWeight: '500', lineHeight: '1.35', color: 'var(--ink2)' }}>
+                    Scan to text from your phone
+                  </p>
                 </>
               )}
               {!dialog.real && (

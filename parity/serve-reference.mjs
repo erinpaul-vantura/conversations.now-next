@@ -3,7 +3,7 @@ import { readFileSync, createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
 import { resolve, sep, extname } from 'node:path'
 
-const root = resolve(process.argv[2] || process.env.DIST || '../../conversations.now-website/dist')
+const root = resolve(process.argv[2] || process.env.DIST || '../../conversations.now-handoff/dist')
 const rules = JSON.parse(readFileSync(resolve(root, '../vercel.json'), 'utf8'))
 const port = Number(process.env.PORT || 4100)
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json',

@@ -1,100 +1,22 @@
 {
-  "version": "2026-10-19",
-  "defaultBriefing": "live-wide",
-  "sampleDisclaimer": "Sample conversation for illustration. Not written by the creator.",
-  "iconTones": {
-    "stone": {
-      "bg": "#E7E4DC",
-      "fg": "#2E2C27"
-    },
-    "sage": {
-      "bg": "#DCE6DF",
-      "fg": "#24402F"
-    },
-    "clay": {
-      "bg": "#EDDDD3",
-      "fg": "#5A2E1C"
-    },
-    "slate": {
-      "bg": "#DDE2E8",
-      "fg": "#25303D"
-    },
-    "sand": {
-      "bg": "#EFE6CF",
-      "fg": "#4A3B12"
-    },
-    "plum": {
-      "bg": "#E6DDE6",
-      "fg": "#432A43"
-    },
-    "ink": {
-      "bg": "#2A2925",
-      "fg": "#F4F2EC"
-    }
-  },
   "icons": {
     "live-wide": {
-      "initials": "AL",
-      "tone": "stone",
       "src": "assets/icons/live-wide.png"
     }
   },
-  "previews": {
-    "live-wide": [
-      {
-        "from": "newsletter",
-        "text": "Short version: your friends are part of your health, and loneliness hits the body harder than most of us think"
-      },
-      {
-        "from": "reader",
-        "text": "Honestly I’ve been so busy I barely see my friends"
-      },
-      {
-        "from": "newsletter",
-        "text": "So common! Busy isn’t the same as connected though"
-      },
-      {
-        "from": "reader",
-        "text": "Fair. Where would I even start?",
-        "reaction": "heart"
-      },
-      {
-        "from": "newsletter",
-        "text": "Start small, like one meal this week with someone you like and no phones. What do you want more of right now?"
-      }
-    ]
-  },
-  "replies": {
-    "live-wide": [
-      "More energy",
-      "Better sleep",
-      "Less stress"
-    ]
-  },
-  "library": [
-    "live-wide"
-  ],
   "entry": {
     "id": "live-wide",
-    "notification": "One small challenge a week.",
     "title": "Live Wide",
     "publisher": "Dr. Kavin Mistry / MistryMD",
     "category": "health",
     "description": "Practical insights on human biology, modern life, and daily rhythms for more energy and clarity.",
-    "sourceUrl": "https://kavinmistrymd.com/",
     "iconKey": "live-wide",
     "messaging": {
-      "cadence": "TBD",
-      "access": "TBD",
       "destination": "+14408692260",
       "startText": "Hey Live Wide",
       "display": "+1 (440) 869-2260",
-      "demo": false,
       "verified": true
     },
-    "previewKey": "live-wide",
-    "creator": "Dr. Kavin Mistry",
-    "creatorUrl": "https://kavinmistrymd.com/",
     "prompts": [
       "More energy and better rest.",
       "A clearer, calmer mind.",
@@ -102,26 +24,13 @@
       "Deeper connections with the people I care about.",
       "A stronger sense of purpose."
     ],
-    "welcome": "Hey, I’m Live Wide by Dr. Kavin Mistry! Want to see a sample challenge?",
     "shortDescription": "Brain health and daily rhythms",
-    "latest": {
-      "title": "Who’s in your corner?",
-      "line": "Relationships deserve attention in everyday health.",
-      "illustrative": true
-    },
     "displayName": "Live Wide",
-    "preBriefing": [
-      {
-        "from": "reader",
-        "text": "Sure, go for it"
-      }
-    ],
     "wallpaper": {
       "src": "assets/backgrounds/live-wide.jpg",
       "tint": "rgba(30,17,13,0.26)",
       "side": "rgba(36,21,15,0.5)",
       "react": "rgb(70,40,30)",
-      "toast": "rgb(42,24,18)",
       "menu": "rgba(40,23,17,0.92)"
     },
     "companion": {
@@ -432,224 +341,6 @@
         }
       }
     },
-    "searchHint": "Brain health",
-    "tree": {
-      "opener": [
-        "Hey, I’m Live Wide by Dr. Mistry!",
-        "Kavin’s big idea is that a good life isn’t just about length, it’s about width. More energy, more presence, more connection",
-        "So, where would you start?"
-      ],
-      "options": [
-        {
-          "label": "More energy",
-          "reply": [
-            "You’re in good company. Most of us are running on coffee and good intentions",
-            "When do you feel it most?"
-          ],
-          "options": [
-            {
-              "label": "Mornings",
-              "reply": [
-                "Mornings are hard when your body doesn’t know it’s morning yet",
-                "We evolved waking up to sunlight, and now most of us wake up to a phone in a dark room. Try a few minutes of daylight before any screen"
-              ],
-              "finalReact": [
-                "heart",
-                "like",
-                "bang"
-              ]
-            },
-            {
-              "label": "The afternoon",
-              "reply": [
-                "The 3pm dip, right?",
-                "Hours of sitting make it worse. After lunch, get up and move for two or three minutes before the next task. No routine needed"
-              ],
-              "finalReact": [
-                "heart",
-                "like",
-                "heart"
-              ]
-            },
-            {
-              "label": "Winding down",
-              "reply": [
-                "A busy mind doesn’t switch off just because the day ended",
-                "Pick one cue that means “done for today,” like dimming the lights or leaving your phone in another room. Same time every night"
-              ],
-              "finalReact": [
-                "heart",
-                "like",
-                "like"
-              ]
-            }
-          ]
-        },
-        {
-          "label": "A clearer mind",
-          "reply": [
-            "Now, that one’s about attention more than effort",
-            "What pulls you away most?"
-          ],
-          "options": [
-            {
-              "label": "My phone",
-              "reply": [
-                "Most of us pick it up before we’ve even decided to",
-                "Next conversation you have, put it out of reach, not just face down. Kavin calls it being Here. One conversation is enough to start"
-              ]
-            },
-            {
-              "label": "The next task",
-              "reply": [
-                "Full calendar, mind always one step ahead. Kavin sees this all the time",
-                "Before you switch tasks, finish one small thing completely. It teaches your attention to stay where you are"
-              ]
-            },
-            {
-              "label": "My own thoughts",
-              "reply": [
-                "Physically there, mentally somewhere else",
-                "Next time someone’s talking, listen to the end of their thought before planning your reply. If your mind wanders, come back to their last few words"
-              ]
-            }
-          ],
-          "react": "heart"
-        },
-        {
-          "label": "More connection",
-          "reply": [
-            "Love that one. It’s usually the first thing to go when life gets full",
-            "Is it more time with people, or feeling closer when you’re together?"
-          ],
-          "options": [
-            {
-              "label": "More time",
-              "reply": [
-                "Busy seasons have a way of pushing people to “later”",
-                "Text one person today and suggest something small, a walk or a coffee. Small and specific beats a big plan"
-              ],
-              "react": "heart"
-            },
-            {
-              "label": "Feeling closer",
-              "reply": [
-                "That’s usually about attention, not time",
-                "Next time you’re together, ask one question you don’t know the answer to, and let them finish before you jump in"
-              ],
-              "react": "like"
-            },
-            {
-              "label": "Both, honestly",
-              "reply": [
-                "Honest answer, and a really common one",
-                "Start with one person. Make a little time, then give them your full attention. One good conversation tends to lead to the next"
-              ],
-              "react": "bang"
-            }
-          ]
-        }
-      ],
-      "final": [
-        "I’ll try that",
-        "Tell me more",
-        "Another idea"
-      ]
-    },
-    "pages": {
-      "order": [
-        "assessment"
-      ],
-      "assessment": {
-        "type": "assessment",
-        "label": "Assessment",
-        "eyebrow": "Assessment",
-        "title": "Alignment Index",
-        "intro": "Rate how true each statement is for you right now. There are no right answers.",
-        "meta": "21 statements · About 4 minutes",
-        "disclaimer": "This assessment is educational and not medical advice. It does not diagnose, treat, or prevent any condition. If you have concerning symptoms, consult a licensed clinician.",
-        "scale": [
-          "Never True",
-          "Rarely True",
-          "Sometimes True",
-          "Often True",
-          "Always True"
-        ],
-        "sections": [
-          {
-            "id": "earth",
-            "name": "Earth Connection",
-            "questions": [
-              "I spend at least 15 minutes outdoors each day in natural light or nature.",
-              "I make physical contact with natural surfaces (grass, soil, sand) weekly.",
-              "I feel recharged after time in nature rather than drained."
-            ]
-          },
-          {
-            "id": "body",
-            "name": "Body Connection",
-            "questions": [
-              "I am aware of my posture and movement throughout the day.",
-              "I engage in regular physical activity that supports mobility and strength.",
-              "I feel in tune with the physical signals my body sends me."
-            ]
-          },
-          {
-            "id": "food",
-            "name": "Food Connection",
-            "questions": [
-              "The majority of my meals come from whole, unprocessed foods.",
-              "I eat in a mindful, unrushed way and listen to hunger/fullness cues.",
-              "I feel energized—not sluggish—after eating."
-            ]
-          },
-          {
-            "id": "mind",
-            "name": "Mind Connection",
-            "questions": [
-              "I have daily moments of stillness, reflection, or breath awareness.",
-              "I can bring my attention back to the present moment when I’m distracted.",
-              "I feel mentally clear and focused most days."
-            ]
-          },
-          {
-            "id": "purpose",
-            "name": "Purpose Connection",
-            "questions": [
-              "I wake up with a clear sense of why I do what I do.",
-              "My daily actions feel aligned with my deeper values.",
-              "I am using my unique gifts in service to something greater."
-            ]
-          },
-          {
-            "id": "tribe",
-            "name": "Tribe Connection",
-            "questions": [
-              "I feel supported and connected to a trusted circle of people.",
-              "I engage in regular face-to-face conversations with people I care about.",
-              "I can be emotionally authentic around others."
-            ]
-          },
-          {
-            "id": "cosmos",
-            "name": "Mortality / Cosmos Connection",
-            "questions": [
-              "I reflect on the finite nature of life and let it guide how I live.",
-              "I take time to experience awe—through nature, art, or stillness.",
-              "I feel part of something bigger than myself."
-            ]
-          }
-        ],
-        "code": {
-          "prefix": "AI",
-          "version": 1
-        },
-        "cta": "Text Live Wide",
-        "doneTitle": "You’re all set, {name}.",
-        "doneBody": "Text Live Wide to see what your answers say.",
-        "phrase": "Hi, I’m {name}. I just finished the Alignment Index. My code is {code}."
-      }
-    },
     "flow": {
       "opener": [
         "Hey, I’m Live Wide by Dr. Kavin Mistry!",
@@ -745,8 +436,6 @@
         }
       ],
       "cta": "Get started",
-      "askPlaceholder": "Ask Live Wide anything",
-      "phraseText": "Hey Live Wide",
       "preloadCard": "challenge"
     }
   },

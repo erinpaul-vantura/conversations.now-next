@@ -139,8 +139,8 @@ export class Navigation {
   openCompanion = (id: string, view: string) => {
     const router = this.app.routes,
       path = router.companion(id, view);
-    if (!path && !view.startsWith('p:')) return;
-    if (path) router.push(path, this.routeContext());
+    if (!path) return;
+    router.push(path, this.routeContext());
 
     if (this.app.state.handoff) this.app.messages.closeHandoff(false);
     this.app.setState(
@@ -153,10 +153,8 @@ export class Navigation {
     );
   };
   closeCompanion = () => {
-    const cp = this.app.state.cPanel;
-    if (!cp) return;
-    if (cp.view.startsWith('p:') && new URLSearchParams(window.location.search).get('page') !== cp.view.slice(2)) this.restoreRoute();
-    else this.dismissRoute();
+    if (!this.app.state.cPanel) return;
+    this.dismissRoute();
   };
   listen(signal: AbortSignal) {
     const directRoute = this.app.routes.read();

@@ -17,10 +17,7 @@ function Segments({ parts }: { parts: ArticleData['paras'][number]['segs'] }) {
 
 export function Article({ info, desktop, platform }: { info: ArticleData; desktop: boolean; platform?: boolean }) {
   return (
-    <>
-      {info.isEntry && <div className="entry-placeholder" title="Entry Page" style={{ width: '100%', height: '560px' }} />}
-      {!info.isEntry && (
-        <div style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+    <div style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <h1 id="vt-info-h" tabIndex={-1}
             style={{
               fontFamily: "'SF Pro Display','SF Pro Text',-apple-system,system-ui,sans-serif", margin: '12px 0 0',
@@ -145,8 +142,6 @@ export function Article({ info, desktop, platform }: { info: ArticleData; deskto
               </div>
             </Fragment>
           ))}
-        </div>
-      )}
-    </>
+    </div>
   );
 }

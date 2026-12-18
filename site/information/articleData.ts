@@ -21,7 +21,6 @@ export function article(app: Controller) {
   const pf = data?.platform,
     entry = data?.entries.find(e => e.id === cPanel?.id);
   const view = infoPage || cPanel?.view || '';
-  const isEntry = view.startsWith('p:');
   const site = pf?.name || 'conversations.now';
   const rows: Row[] = [],
     paras: string[] = [],
@@ -52,7 +51,7 @@ export function article(app: Controller) {
       if (view === 'terms' || view === 'privacy') flags.push('Approved ' + site + ' ' + title + ' text or link.');
     }
     if (doc?.title) paras.push(doc.title);
-  } else if (entry && !isEntry) {
+  } else if (entry) {
     doc = entry.companion?.drafts?.[view];
     draft = entry.companion?.draftLabel || '';
     title = doc?.title || title;
@@ -69,7 +68,7 @@ export function article(app: Controller) {
   paras.push(...(doc?.intro ?? []));
   const paragraphs = (a: string[]) => a.map(x => ({ segs: segments(x) }));
   return {
-    title, applies, draft, flags, links, coLinks, isEntry,
+    title, applies, draft, flags, links, coLinks,
     rows: rows.map(r => ({ ...r, href: r.href || '', segs: r.href ? [] : segments(r.value) })),
     paras: paragraphs(paras),
     sections: (doc?.sections ?? []).map(s => ({ h: s.h || '', p: paragraphs(s.p ?? []) })),

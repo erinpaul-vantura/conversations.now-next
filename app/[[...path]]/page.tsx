@@ -1,3 +1,4 @@
+import { preload } from 'react-dom';
 import { appRoutes } from '@/site/routes';
 import { clients, clientAt, clientPath } from '@/site/clients';
 import { headFor, homeDescription, routeMetadata, routeViewport } from '@/site/metadata';
@@ -18,17 +19,17 @@ export const generateViewport = async ({ params }: Props) => routeViewport(await
 
 export default async function RoutePage({ params }: Props) {
   const path = await pathOf(params);
-  // React hoists these <link>s into <head>.
   const client = clientAt(path);
   const { image } = headFor(path, true);
+  // Use react-dom preload() so React emits each preload hint once instead of duplicating hoisted <link> tags.
+  preload('/platform.json', { as: 'fetch', crossOrigin: '' });
+  if (client) {
+    preload(client.content, { as: 'fetch', crossOrigin: '' });
+    for (const src of client.preload) preload(src, { as: 'image' });
+  }
   return (
     <>
-      <link rel="preload" href="/platform.json" as="fetch" crossOrigin="" />
       {image && <link rel="image_src" href={image} />}
-      {client && <>
-        <link rel="preload" href={client.content} as="fetch" crossOrigin="" />
-        {client.preload.map(src => <link key={src} rel="preload" href={src} as="image" />)}
-      </>}
       {path === '/directory' && <noscript>
         <main>
           <h1>All conversations</h1>

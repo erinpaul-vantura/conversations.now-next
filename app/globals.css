@@ -1,7 +1,7 @@
 html,
 body { margin: 0; background: var(--vt-client-bg, #2a1812); height: 100%; }
-/* Fractional display scaling can leave 100vh a subpixel taller than the window; the page itself never scrolls on desktop. */
-html { scrollbar-width: none; }
+/* Fractional display scaling can leave 100vh a subpixel taller than the window; keep mobile directory document scrolling intact. */
+html:not(:has([data-vt-mobile-directory])) { scrollbar-width: none; }
 :root[data-vt-platform-shell] { color-scheme: light; --vt-home-boot-bg: #ffffff; }
 :root[data-vt-platform-shell][data-vt-boot-dark] { color-scheme: dark; --vt-home-boot-bg: #1e1e1e; }
 :root[data-vt-platform-shell],
@@ -136,10 +136,6 @@ html:has([data-vt-mobile-directory='dark']) body { background-color: #1e1e1e; }
     transition: none !important;
     animation: none !important;
   }
-}
-.entry-placeholder {
-  background: color-mix(in srgb, currentColor 8%, transparent); border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
-  border-radius: 2px; box-sizing: border-box; overflow: hidden;
 }
 /* The title pill had a raw, invalid hover declaration. Only its inline hover state changes. */
 .vt-hover-field:hover { background: var(--field) !important; }

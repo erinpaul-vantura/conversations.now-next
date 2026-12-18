@@ -1,9 +1,26 @@
 import type { Routes, State } from '../state';
-import { headFor, origin } from '../metadata';
+import { headFor, origin, routeViewport } from '../metadata';
 
-function link(rel: string, href: string) {
-  const el = document.head.querySelector<HTMLLinkElement>('link[rel="' + rel + '"]');
-  if (el && el.getAttribute('href') !== href) el.setAttribute('href', href);
+function link(rel: string, href: string | null, create = false) {
+  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"],link[data-vt-link="${rel}"]`);
+  if (!href) {
+    if (el?.hasAttribute('rel')) {
+      el.removeAttribute('rel');
+      el.dataset.vtLink = rel;
+    }
+    return el;
+  }
+  if (!el && create) {
+    el = document.createElement('link');
+    document.head.appendChild(el);
+  }
+  if (el) {
+    if (el.getAttribute('rel') !== rel) {
+      delete el.dataset.vtLink;
+      el.setAttribute('rel', rel);
+    }
+    if (el.getAttribute('href') !== href) el.setAttribute('href', href);
+  }
   return el;
 }
 // Keep Next's resource nodes attached. A tag this route does not want is parked
@@ -37,16 +54,22 @@ export function syncHead(routes: Routes, state: State) {
   const path = routes.canonical(),
     url = origin + path;
   const { title, shareTitle, description, image, icon: iconUrl } = headFor(path);
+  const viewport = routeViewport(path);
+  const darkPlatform = viewport.colorScheme === 'light' && document.documentElement.hasAttribute('data-vt-boot-dark');
   link('canonical', url);
-  if (image) link('image_src', image);
+  link('image_src', image, true);
   const icon = link('icon', iconUrl);
   if (icon && icon.id !== 'vt-fav') icon.id = 'vt-fav';
   if (document.title !== title) document.title = title;
+  meta('theme-color', darkPlatform ? '#1E1E1E' : String(viewport.themeColor ?? '#FFFFFF'));
+  meta('color-scheme', darkPlatform ? 'dark' : String(viewport.colorScheme ?? 'light'));
   meta('description', description);
   meta('og:title', shareTitle);
   meta('og:description', description);
   meta('og:url', url);
   meta('og:image', image);
+  meta('og:image:width', image ? '1200' : null);
+  meta('og:image:height', image ? '630' : null);
   meta('twitter:card', image ? 'summary_large_image' : 'summary');
   meta('twitter:title', shareTitle);
   meta('twitter:description', description);
