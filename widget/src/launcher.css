@@ -1,0 +1,46 @@
+.launcher,.panel,.invite,.shade{position:fixed;z-index:2147483000;font:16px/1 'SF Pro Text',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+
+button{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:none;cursor:pointer;color:#1d1d1f;font-family:inherit}
+:host{all:initial;display:contents;--right:28px;--bottom:28px;--size:64px}
+[hidden]{display:none!important}
+.shade,.grip{display:none}
+.launcher{display:block;right:var(--right);bottom:var(--bottom);width:var(--size);height:var(--size);border-radius:50%;font:26px/1 system-ui,sans-serif;background:var(--avatar) center/104% 104% no-repeat;box-shadow:0 10px 28px #1c120c42,0 0 0 1px #1c120c0f;animation:in .5s cubic-bezier(.2,.8,.2,1) both}
+.launcher[aria-expanded=true]{background:#2a1e1a;animation:swap .45s cubic-bezier(.32,.72,0,1) .08s both}
+.launcher[aria-expanded=true] span,.launcher svg{display:none}
+.launcher[aria-expanded=true] svg{display:block;margin:auto}
+.count{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px #fff;background:#ff3b30;color:#fff;font:600 12px/20px system-ui,sans-serif;animation:pop .55s .25s both}
+.invite{right:calc(var(--right) + var(--size) + 12px);bottom:calc(var(--bottom) + (var(--size) - 40px) / 2);max-width:calc(100vw - var(--right) - var(--size) - 24px);filter:drop-shadow(0 8px 18px #1c120c29);transform-origin:100% 100%}
+.msg{display:flex;align-items:center;justify-content:center;min-height:39px;max-width:100%;padding:10px 14px;border-radius:20px;background:white;font-size:16px;letter-spacing:-.02em;white-space:normal;overflow-wrap:anywhere;animation:in .42s cubic-bezier(.32,.72,0,1) both}
+.msg:after{content:"";position:absolute;right:6.67px;bottom:-5.56px;width:20px;height:15.56px;background:#fff;transform:scaleX(-1);clip-path:path("M19 6.6Q13 12 1.7 15Q0 15 1 14Q5 10 1 1Z")}
+.typing{gap:5px;padding:0 19.5px;height:40px}
+.typing i{width:8px;height:8px;border-radius:50%;background:#8e8e93;animation:type 1.25s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+.dismiss{position:absolute;top:-10px;left:-10px;width:26px;height:26px;border-radius:50%;background:#fff;color:#6e6e73;box-shadow:0 2px 8px #1c120c2e;font:600 16px/26px system-ui;opacity:0;transform:scale(.8);transition:.2s}
+.invite:hover .dismiss,.invite:focus-within .dismiss{opacity:1;transform:none}
+.invite.out{animation:away .28s ease-in both}
+.panel{right:28px;bottom:108px;width:384px;height:min(600px,calc(100vh - 120px));border-radius:28px;overflow:hidden;background:var(--vtw-bg,#2a1812);box-shadow:0 24px 60px #1c120c4d,0 2px 8px #1c120c1f;transform-origin:100% 100%;animation:panel .5s cubic-bezier(.32,.72,0,1) both}
+:host([data-closing]) .panel{pointer-events:none;animation:close .22s ease-in both}
+@media(max-width:520px){
+  :host{--right:max(16px,env(safe-area-inset-right,0px));--bottom:max(var(--vtw-mobile-bottom,96px),calc(env(safe-area-inset-bottom,0px) + 12px));--size:56px}
+  .launcher[aria-expanded=true],.dismiss{display:none}
+  .shade{display:block;inset:0;width:100%;height:100%;background:rgba(20,14,12,.38);animation:fade .3s ease backwards;touch-action:none}
+  :host([data-closing]) .shade{animation:fade-out .28s ease both}
+  .panel{inset:auto 0 0;width:auto;height:min(712px,100vh - 12px);height:min(712px,100dvh - max(12px,env(safe-area-inset-top)));border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation-name:sheet;animation-fill-mode:backwards}
+  :host([data-closing]) .panel{animation:sheet-out .28s cubic-bezier(.4,0,1,1) both}
+  .grip{display:block;position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:min(160px,100% - 128px);height:44px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+  .grip:active{cursor:grabbing}
+  .panel.return{transition:transform .32s cubic-bezier(.32,.72,0,1)}
+  .shade.return{transition:opacity .32s ease}
+}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes away{to{opacity:0;transform:translateX(8px) scale(.94)}}
+@keyframes swap{from{opacity:0;transform:rotate(-90deg) scale(.5)}}
+@keyframes type{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}55%{transform:scale(1.18)}80%{transform:scale(.96)}}
+@keyframes panel{0%{opacity:0;transform:translateY(18px) scale(.9)}40%{opacity:1}}
+@keyframes close{to{opacity:0;transform:translateY(12px) scale(.94)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes sheet-out{to{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

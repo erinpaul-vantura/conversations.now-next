@@ -1,4 +1,5 @@
-import { bookingId, type Content } from './content';
+import { clientById } from './clients';
+import type { Content } from './content';
 import type { createBrowserRoutes } from './routes';
 
 export type Routes = ReturnType<typeof createBrowserRoutes>;
@@ -34,7 +35,7 @@ export function initialState(routes: Routes): State {
     bootDone, dirIntro: routes.isDirectory() && bootDone, data: null,
     w: document.documentElement.clientWidth || window.innerWidth, h: window.innerHeight,
     appearance: appearance === 'system' || appearance === 'dark' ? appearance : 'light',
-    sideHidden: routes.read().selId === bookingId || stored('side-hidden') === '1',
+    sideHidden: clientById(routes.read().selId)?.defaultSidebarHidden === true || stored('side-hidden') === '1',
     ...preferences(),
     selId: null, dirView: false, q: '', cat: 'all', menu: null,
     infoPage: null, cPanel: null, handoff: null,

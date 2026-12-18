@@ -1,0 +1,143 @@
+/* Tokens shared with conversations.now (wallx + light themes). Uses system SF Pro / platform UI font stack. */
+:root{--accent:#2E90FF;--accent-text:#8CC2FF;--ink:#F3F4F6;--ink2:#DEE0E4;--muted:#A8ACB3;--bubble:rgba(255,255,255,.14);--blur:blur(18px) saturate(160%);--chip-bg:rgba(30,18,15,.221);--menu:var(--base);--field:rgba(255,255,255,.1);--line:rgba(255,255,255,.14);--react-bg:rgb(70,40,30);--react-ring:rgba(36,21,15,.5);--fade:rgba(36,21,15,.5);--tint:rgba(30,17,13,.26);--base:#141414;--wall:none}
+[data-scheme=light]{--accent-text:var(--accent);--ink:#111318;--ink2:#30343B;--muted:#6B717C;--bubble:#E9E9EB;--blur:none;--chip-bg:#fff;--field:#EEF0F4;--line:rgba(17,19,24,.08);--react-bg:#E9E9EB;--react-ring:#fff;--fade:rgba(255,255,255,.92);--tint:transparent;--base:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--base);color:var(--ink);font-family:'SF Pro Text',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer}
+button,a{-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.app{position:relative;height:100%;overflow:hidden;isolation:isolate}
+.wall{position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--tint),var(--tint)),var(--wall) center top/cover no-repeat var(--base)}
+
+
+/* Header and actions are shared by the conversation and the handoff. */
+.top{position:absolute;inset:0 0 auto;z-index:4;display:flex;flex-direction:column;align-items:center;height:110px;padding-top:12px;pointer-events:none}
+.mobile .top::before{content:"";position:absolute;top:5px;width:36px;height:5px;border-radius:3px;background:rgba(243,244,246,.4)}
+.av{position:relative;z-index:1;width:64px;height:64px;flex:none;margin-bottom:-7px;border-radius:50%;background:var(--field) center/104% 104% no-repeat;box-shadow:0 1px 3px #0002;display:grid;place-items:center;font-weight:600;font-size:20px;color:#fff}
+.av.txt{background:var(--accent)}
+.top h1{margin:0;font-size:18px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.pill,.ask,.round{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 .5px var(--line),0 1px 4px #0001;background:color-mix(in srgb,var(--field) 62%,transparent);pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:19px;padding:6px 12px 6px 16px;min-height:38px;letter-spacing:inherit;white-space:nowrap}
+.pill svg{width:14px;height:14px;stroke-width:2.6;color:var(--muted);transition:color .5s}
+.labels{position:relative;display:flex;align-items:center;justify-content:center;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#nm,#cta{transition:opacity .5s .35s,transform .6s cubic-bezier(.2,.8,.2,1) .35s}
+#cta{position:absolute}
+.pill:not(.swap) #cta,.swap #nm{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.swap #nm{transform:translateY(-6px)}
+.swap svg{color:inherit}
+.round{position:absolute;top:14px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink2)}
+.round svg{width:20px;height:20px;stroke-width:2.4}
+.left{left:14px}
+#close svg{width:14px;height:14px;stroke-width:2.2}
+#more{right:14px}
+#fallback .big{margin-top:0;font-weight:400;height:44px}
+#more svg{fill:currentColor;stroke:none}
+.handoff main{visibility:hidden}
+.handoff .top .av,.handoff h1,.handoff .bottom{display:none}
+#menu,#dismiss{position:absolute;inset:0;z-index:5}
+#dismiss{width:100%;height:100%;background:transparent;cursor:default}
+.actions{position:absolute;top:64px;right:14px;z-index:6;width:min(250px,100% - 28px);max-height:calc(100% - 76px);overflow:auto;padding:6px;border-radius:16px;background:var(--menu);backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);box-shadow:inset 0 0 0 .5px var(--line),0 18px 40px #0005;transform-origin:calc(100% - 22px) 0;animation:vtMenu .28s cubic-bezier(.2,.9,.25,1.1) both}
+.actions :is(button,a){width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 12px;min-height:44px;border-radius:10px;background:transparent;color:inherit;text-decoration:none;font-size:16px;letter-spacing:-.01em}
+.actions svg{width:18px;height:18px;color:var(--ink2);stroke-width:1.9}
+.actions :is(button,a):hover,.round:hover,.pill:hover{background:var(--field)}
+#about:not([hidden])+#restart,#fallback{border-top:.5px solid var(--line);margin-top:4px;padding-top:4px}
+
+/* Fade messages behind the glass header, and at the bottom only while scrolled up. */
+@property --fade-bottom{syntax:"<number>";inherits:false;initial-value:0}
+main{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:124px 16px 36px;display:flex;flex-direction:column;scrollbar-width:none;overflow-anchor:none;
+  transition:--fade-bottom .45s ease;
+  mask-image:linear-gradient(transparent,#0001 18px,#0004 39px,#0008 55px,#000b 71px,#000e 92px,#000 110px,#000 calc(100% - 56px),rgba(0,0,0,calc(1 - .5 * var(--fade-bottom))) calc(100% - 28px),rgba(0,0,0,calc(1 - var(--fade-bottom))))}
+main.more-below{--fade-bottom:1}
+main::-webkit-scrollbar{display:none}
+.mobile main{padding-block:128px max(44px,env(safe-area-inset-bottom))}
+.app:has(.bottom:not([hidden])) main{padding-bottom:96px}
+.row{flex:none;display:flex;flex-direction:column;align-items:flex-start;margin-top:14px;animation:vtIn .42s cubic-bezier(.32,.72,0,1) both;transform-origin:0 100%}
+.row:first-child{margin-top:0}
+.in:not(.cards)+.in:not(.cards){margin-top:4px}
+.row.out{align-items:flex-end;transform-origin:100% 100%}
+.row.reacted{margin-top:34px}
+.b{position:relative;isolation:isolate;max-width:min(78%,520px);padding:9px 14px;font-size:17px;line-height:22px;letter-spacing:-.02em;white-space:pre-line;overflow-wrap:anywhere}
+@supports(text-box:trim-both cap alphabetic){.b{padding:14px;text-box:trim-both cap alphabetic}}
+.b::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:20px;background:var(--bubble);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);pointer-events:none}
+.out .b{color:#fff}
+.out .b::before{background:var(--accent);backdrop-filter:none;transform:scaleX(-1)}
+.row:not(.in:has(+.in:not(.cards))) .b::before{inset:0 0 -5.56px;border-radius:0;
+  --corner:radial-gradient(circle closest-side,#000 calc(100% - .6px),transparent 100%);
+  --image:linear-gradient(#000,#000),linear-gradient(#000,#000),var(--corner),var(--corner),var(--corner),var(--corner),url(/widget/tail.svg);
+  -webkit-mask-image:var(--image);mask-image:var(--image);
+  --position:0 20px,20px 0,0 0,100% 0,100% calc(100% - 5.56px),0 calc(100% - 5.56px),6.67px 100%;
+  -webkit-mask-position:var(--position);mask-position:var(--position);
+  --size:100% calc(100% - 45.56px),calc(100% - 40px) calc(100% - 5.56px),40px 40px,40px 40px,40px 40px,40px 40px,20px 15.56px;
+  -webkit-mask-size:var(--size);mask-size:var(--size);
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+
+.b.typing{padding:9px 17.5px;text-box:normal}
+.dots{display:flex;align-items:center;gap:5px;padding:0 2px;height:22px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--muted);animation:vtDot 1.25s ease-in-out infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+/* tapback, top-left of the reader's bubble */
+.rx{position:absolute;top:-20px;left:-16px;width:34px;height:34px;border-radius:50%;background:var(--react-bg);box-shadow:0 0 0 2px var(--react-ring);display:grid;place-items:center;font-size:17px;animation:vtReact .55s cubic-bezier(.32,.72,0,1) 1.37s both}
+.rx svg{width:20px;height:20px;stroke:none}
+
+
+.replies{flex:none;align-self:flex-end;max-width:90%;margin-top:16px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.hint{font-size:12px;font-weight:500;color:var(--muted);padding-right:4px;animation:vtFade .35s .3s both}
+.chips{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:20px;background:var(--chip-bg);box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent-text);font-size:16px;letter-spacing:-.02em;text-decoration:none;transform-origin:100% 100%;animation:vtOption .55s cubic-bezier(.32,.72,0,1) backwards}
+.chip:hover{filter:brightness(1.06)}
+.chip:active{transform:scale(.97)}
+.chip.primary{background:var(--accent);box-shadow:none;color:#fff;font-weight:600}
+.chip.primary svg{width:15px;height:15px;stroke-width:2.6}
+.cards~.replies .primary svg{animation:vtNudge 10s ease-in-out 7s infinite}
+.spacer{flex:none;transition:height .5s cubic-bezier(.32,.72,0,1)}
+
+.deck{width:min(268px,100% - 38px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.stack{position:relative;aspect-ratio:3/4;touch-action:pan-y;user-select:none}
+.card{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:7.22%/5.42%;background:center/cover no-repeat var(--field);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s}
+.open-card{position:absolute;inset:0;z-index:50;background:transparent}
+.nav{position:absolute;top:50%;z-index:51;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center;background:none;color:var(--ink);opacity:0;transition:opacity .15s}
+.nav svg{width:28px;height:28px;padding:6px;border-radius:50%;stroke-width:2.6;background:var(--tint);border:1px solid var(--line);box-shadow:0 1px 4px #0003;backdrop-filter:blur(20px)}
+.mobile .nav,.deck:hover .nav,.deck:focus-within .nav{opacity:1}
+.prev{left:-22px}.next{right:-22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* bottom bar: same "Ask ... anything" field as the site, opens the handoff */
+.bottom{position:absolute;inset:auto 0 0;z-index:2;padding:22px 14px max(14px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--fade))}
+.ask{width:100%;height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 16px;border:.7px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--chip-bg) 70%,transparent);color:var(--muted);font-size:16px;text-align:left;cursor:pointer}
+.ask i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--ink)}
+.ask svg{width:16px;height:16px}
+
+
+/* The text handoff shares the chat wallpaper and header controls. */
+.sheet{position:absolute;inset:0;overflow:auto;text-align:center;animation:vtFade .4s cubic-bezier(.2,.8,.2,1) both}
+.sheet-body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:64px 24px 54px}
+.sheet-body .av{width:96px;height:96px;margin:0}
+.sheet-body h2{margin:14px 0 0;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sheet.messages .sheet-body{padding-block:64px 72px}
+.qr{position:relative;width:min(212px,100%);aspect-ratio:1;padding:16px;border-radius:30px;background:#fff;box-shadow:0 18px 40px #0006}
+.qr svg{display:block;width:100%;height:100%;fill:#1d1d1f;stroke:none}
+.qr .logo{position:absolute;left:50%;top:50%;width:46px;height:46px;translate:-50% -50%;border-radius:50%;background:center/104% no-repeat #fff;box-shadow:0 0 0 5px #fff}
+.demo-qr{display:flex;align-items:center;justify-content:center;width:min(212px,100%);aspect-ratio:1;border-radius:30px;border:1.5px dashed color-mix(in srgb,var(--ink) 24%,transparent);font-size:13px;color:var(--muted)}
+.demo-note{margin:0 0 18px;max-width:280px;font-size:13px;line-height:1.45;color:var(--muted)}
+.cap{margin:20px 0 0;font-size:17px;line-height:22px;letter-spacing:-.02em}
+.big{display:flex;align-items:center;justify-content:center;margin-top:22px;padding:0 22px;height:46px;border-radius:25px;background:var(--accent);color:#fff;font-size:17px;letter-spacing:-.02em;font-weight:600;text-decoration:none}
+.big:disabled{background:color-mix(in srgb,var(--accent) 35%,var(--field));cursor:not-allowed}
+.messages .big{height:50px;padding:0 26px}
+#disclosure{position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:16px;right:16px}
+@media(max-height:530px){#disclosure{position:static;margin:0 16px 16px}}
+.legal{margin:0;font-size:12px;line-height:16px;color:var(--muted)}
+.links{font-size:14px;color:var(--ink2)}
+.links a{color:inherit;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--ink2) 50%,transparent)}
+
+
+@keyframes vtOption{from{opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes vtMenu{from{opacity:0;transform:scale(.9)}}
+@keyframes vtNudge{0%,8%,100%{translate:0 0}3.2%{translate:3px 0}}
+@keyframes vtDot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes vtReact{0%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1.18)}80%{transform:scale(.96)}100%{opacity:1;transform:none}}
+@keyframes vtFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,23 +1,24 @@
 // Address-bar routing for the single persistent app. Navigation is the History API,
 // not the Next router: panels open over the directory without remounting anything.
-import { bookingId, clients, clientAt, clientById, clientPath, defaultClientId } from './clients';
+import { clients, clientAt, clientById, clientPath, defaultClient, homeClient } from './clients';
 
-// `/` is the booking chat. The directory lives at `/directory`; `/?view=all` still resolves there.
-const root = clientPath(defaultClientId), directory = '/directory', directoryAlias = '/';
+// `/` is owned by the home client (when configured). The directory lives at `/directory`; `/?view=all` still resolves there.
+const root = clientPath(defaultClient.id), directory = '/directory', directoryAlias = '/';
 const agentViews: Record<string, string> = { about: 'about', terms: 'terms', privacy: 'privacy', contact: 'support' };
-const legacyPages = ['order', 'assessment'];
 const siteViews: Record<string, string> = { about: 'about', terms: 'terms', privacy: 'privacy', contact: 'help' };
 const reverse = (views: Record<string, string>, view: string) => Object.keys(views).find(key => views[key] === view);
+const briefingClients = new Set(clients.filter(c => c.legacyBriefingParam).map(c => c.id));
 
 // Next and browser navigation share this allowlist.
 export const appRoutes = [
   directory, ...Object.keys(siteViews).map(view => '/' + view),
-  ...clients.flatMap(({ id }) => id === bookingId ? [directoryAlias] : [
-    clientPath(id), ...['messages', ...Object.keys(agentViews)].map(view => clientPath(id) + '/' + view),
-  ]),
+  ...clients.flatMap(client => {
+    const base = clientPath(client.id);
+    if (!client.companionPages) return [base];
+    return [base, ...['messages', ...Object.keys(agentViews)].map(view => base + '/' + view)];
+  }),
 ];
 
-export const bookingUrl = 'https://cal.com/om-mistry-wri7fg/conversations.now';
 type Context = {
   selId?: string | null;
   dirView?: boolean;
@@ -35,10 +36,10 @@ type RoutePanel = {
 export function resolveInitialRoute(path: string): RoutePanel | null {
   path = path.replace(/\/$/, '') || '/';
   if (path === directory) return { selId: null, dirView: true };
-  if (path === directoryAlias) return { selId: bookingId, dirView: false };
+  if (path === directoryAlias && homeClient) return { selId: homeClient.id, dirView: false };
   const pieces = path.split('/').slice(1);
   const client = clientAt(path);
-  if (client && client.id !== bookingId && pieces.length === 2) {
+  if (client?.companionPages && pieces.length === 2) {
     if (pieces[1] === 'messages') return { handoff: client.id };
     if (Object.hasOwn(agentViews, pieces[1])) return { cPanel: { id: client.id, view: agentViews[pieces[1]] } };
   }
@@ -63,10 +64,9 @@ export function createBrowserRoutes(browser: Window) {
     next.pathname = pathname;
     // These alone are navigation flags; leave referral and campaign parameters and hashes alone.
     if (next.searchParams.get('handoff') === '1') next.searchParams.delete('handoff');
-    if (legacyPages.includes(next.searchParams.get('page') ?? '')) next.searchParams.delete('page');
     if (clearView) {
       if (next.searchParams.get('view') === 'all') next.searchParams.delete('view');
-      if (next.searchParams.get('briefing') === 'live-wide') next.searchParams.delete('briefing');
+      if (briefingClients.has(next.searchParams.get('briefing') ?? '')) next.searchParams.delete('briefing');
       next.searchParams.delete('start');
     }
     return next;
@@ -75,11 +75,12 @@ export function createBrowserRoutes(browser: Window) {
     closing = false;
     let url = current(), path = pathOf(url.pathname), q = url.searchParams;
     let panel = resolveInitialRoute(path);
-    // Legacy links still open the same view; only explicit new navigation changes the URL.
-    if ((path === root || path === directory || path === directoryAlias) && q.get('briefing') === 'live-wide') {
-      if (q.get('handoff') === '1') panel = resolveInitialRoute(root + '/messages');
-      else if (legacyPages.includes(q.get('page') ?? '')) panel = { cPanel: { id: 'live-wide', view: 'p:' + q.get('page') } };
-      else panel = { selId: defaultClientId };
+    const briefing = q.get('briefing') ?? '';
+    // Legacy briefing query links still open the client; only explicit new navigation changes the URL.
+    if ((path === root || path === directory || path === directoryAlias) && briefingClients.has(briefing)) {
+      const targetPath = clientPath(briefing);
+      if (q.get('handoff') === '1') panel = resolveInitialRoute(targetPath + '/messages');
+      else panel = { selId: briefing };
     }
     if ((path === directoryAlias && q.get('view') === 'all') || (!panel && path === root && q.get('view') === 'all')) {
       url = href(url, directory, true);
@@ -92,8 +93,7 @@ export function createBrowserRoutes(browser: Window) {
     const entry: Entry | undefined = state[key];
     const context = entry && entry.href === url.href ? entry.context : null;
     const dirView = context?.dirView ?? (q.get('view') === 'all');
-    const selId = panel?.cPanel?.id ?? panel?.handoff ?? clientAt(path)?.id ??
-      (context ? context.selId : state.vtDir ? null : defaultClientId);
+    const selId = panel?.cPanel?.id ?? panel?.handoff ?? clientAt(path)?.id ?? (context ? context.selId : defaultClient.id);
     const draftKey = panel?.handoff && context?.handoff?.draftKey;
     const hoPhrase = draftKey ? drafts.get(draftKey) ?? null : null;
     return { selId, dirView, infoPage: null, cPanel: null, handoff: null, hoPhrase, hoIn: false, ...panel };
@@ -118,7 +118,7 @@ export function createBrowserRoutes(browser: Window) {
   const shouldPlayBoot = () => {
     const url = current(), path = pathOf(url.pathname);
     return (path === directoryAlias && url.searchParams.get('view') !== 'all') || (path !== directoryAlias && !!clientAt(path)) ||
-      ((path === directory || path === directoryAlias) && url.searchParams.get('briefing') === 'live-wide');
+      ((path === directory || path === directoryAlias) && briefingClients.has(url.searchParams.get('briefing') ?? ''));
   };
   const enterConversation = (desktop: boolean, id: string) => {
     const destination = clientPath(id);
@@ -140,17 +140,19 @@ export function createBrowserRoutes(browser: Window) {
       return true;
     }
     // Closing a cold link replaces its own entry instead of traversing out of the app.
-    const target = href(url, clientPath(clientAt(url.pathname)?.id ?? defaultClientId));
+    const target = href(url, clientPath(clientAt(url.pathname)?.id ?? defaultClient.id));
     if (target.href !== url.href) browser.history.replaceState(null, '', target.href);
     return false;
   };
   return {
     read, push, close,
-    // Only campaign tags travel to Cal.com. Everything else in the query stays on this site.
-    openBooking: () => {
-      const next = new URL(bookingUrl);
-      for (const [name, value] of current().searchParams)
-        if (/^utm_(source|medium|campaign|term|content|id)$/.test(name)) next.searchParams.append(name, value);
+    // Only campaign tags travel to external handoff URLs when requested; other query params stay on this site.
+    openExternal: (destination: string, forwardUtm = false) => {
+      const next = new URL(destination);
+      if (forwardUtm) {
+        for (const [name, value] of current().searchParams)
+          if (/^utm_(source|medium|campaign|term|content|id)$/.test(name)) next.searchParams.append(name, value);
+      }
       browser.location.assign(next.href);
     },
     directory, isDirectory, enterConversation, shouldPlayBoot,
@@ -158,7 +160,8 @@ export function createBrowserRoutes(browser: Window) {
     parentIs: (path: string) => { const e = entryOf(); return e?.href === current().href && !!e.parent && pathOf(new URL(e.parent).pathname) === path; },
     platform: (view: string) => { const k = reverse(siteViews, view); return k ? '/' + k : null; },
     companion: (id: string, view: string) => {
-      if (id === bookingId || !clientById(id)) return null;
+      const client = clientById(id);
+      if (!client?.companionPages) return null;
       const base = clientPath(id);
       if (view === 'messages') return base + '/messages';
       const k = reverse(agentViews, view);

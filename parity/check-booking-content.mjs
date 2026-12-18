@@ -69,7 +69,8 @@ for (const client of clients.clients) {
   for (const asset of [client.icon, client.touchIcon, client.image, ...client.preload, entry.wallpaper.src, data.icons[entry.iconKey].src]) {
     assert.ok(existsSync('public' + asset), 'missing asset ' + asset)
   }
-  if (client.id === clients.bookingId) continue
+  const c = clients.clientById(client.id)
+  if (!c.companionPages) continue
   for (const view of ['about', 'terms', 'privacy', 'support', 'messages']) {
     if (view !== 'messages') checkPage(entry, view)
     const url = router.companion(client.id, view)
@@ -106,4 +107,52 @@ for (const client of clients.clients) {
   assert.deepEqual([...fallback.entries.map(e => e.id)], [...data.entries.filter(e => e.id !== client.id).map(e => e.id)])
 }
 
-console.log('PASS ' + cases + ' booking paths, client pages, decks, assets, routes and missing-file isolation for ' + data.entries.length + ' clients.')
+// Validate embeddable widget adapter for every widget-enabled client.
+const valibot = createRequire(import.meta.url)('valibot')
+const widgetFlowMod = mod('widget/src/flow.ts', { valibot })
+const metadataMod = mod('site/metadata.ts', { './clients': clients, './routes': routes })
+const fsMod = createRequire(import.meta.url)('node:fs')
+const pathMod = createRequire(import.meta.url)('node:path')
+const adapterMod = mod('site/widgetAdapter.ts', {
+  'node:fs': fsMod,
+  'node:path': pathMod,
+  './clients': clients,
+  './metadata': metadataMod,
+  '../widget/src/flow': widgetFlowMod,
+})
+assert.ok(!clients.widgetClientById(clients.bookingId), 'booking home client must not expose a widget')
+for (const client of clients.widgetClients) {
+  const entry = data.entries.find(e => e.id === client.id)
+  const m = entry.messaging ?? {}
+  const num = String(m.destination || '')
+  const hasVerifiedSms = m.verified === true && /^\+[1-9]\d{7,14}$/.test(num) && !/^\+1\d{3}55501\d{2}$/.test(num)
+  const demoFlow = adapterMod.buildWidgetFlow({ ...client, messagingEnabled: false }, process.cwd())
+  if (client.handoff.kind === 'sms' && (!client.widget?.end || client.widget.end.type === 'text')) {
+    assert.equal(demoFlow.end.type, 'demo', client.id + ' widget should fall back to demo when messagingEnabled is false')
+  }
+  const liveFlow = adapterMod.buildWidgetFlow({ ...client, messagingEnabled: true }, process.cwd())
+  if (client.handoff.kind === 'sms' && (!client.widget?.end || client.widget.end.type === 'text')) {
+    assert.equal(
+      liveFlow.end.type,
+      hasVerifiedSms ? 'text' : 'demo',
+      client.id + ' widget ending should match verified SMS availability',
+    )
+  }
+  for (const asset of [liveFlow.theme.avatar, liveFlow.theme.wallpaper].filter(Boolean)) {
+    if (asset.startsWith('/')) assert.ok(existsSync('public' + asset), 'missing widget asset ' + asset)
+  }
+  for (const card of Object.values(liveFlow.cards)) {
+    for (let i = 1; i <= card.count; i++) {
+      const src = card.pattern.replace('{n}', String(i).padStart(2, '0'))
+      assert.ok(existsSync('public' + src), 'missing widget card ' + src)
+    }
+  }
+  const loaderJs = adapterMod.renderWidgetLoaderScript(client, process.cwd())
+  assert.ok(loaderJs.includes('/' + client.id + '/widget'), 'loader missing runner path for ' + client.id)
+  const runnerHtml = adapterMod.renderWidgetRunnerHtml(client)
+  assert.ok(runnerHtml.includes('/' + client.id + '/widget-flow.json') && runnerHtml.includes('/' + client.id + '/t'))
+  const targetHtml = adapterMod.renderWidgetTargetHtml(client)
+  assert.ok(targetHtml.includes('/' + client.id + '/widget-flow.json'))
+}
+
+console.log('PASS ' + cases + ' booking paths, client pages, decks, assets, routes, missing-file isolation, and ' + clients.widgetClients.length + ' widget client(s) for ' + data.entries.length + ' clients.')

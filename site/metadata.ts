@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { clientAt, clientById, defaultClientId } from './clients';
+import { clientAt, defaultClient } from './clients';
 import { routeTouchIcon } from './routes';
 
 // Cold-load head tags per route. In-app navigation updates title/icons/canonical live.
@@ -10,11 +10,11 @@ export function headFor(path: string, initial = false) {
   const client = clientAt(path);
   // Keep the original static share preview on platform articles. Once hydrated,
   // platform pages use the short site description and no client image.
-  const preview = client ?? (initial && path !== '/directory' ? clientById(defaultClientId) : undefined);
-  const title = client && path !== '/' ? client.title + ' · conversations.now' : 'conversations.now';
+  const preview = client ?? (initial && path !== '/directory' ? defaultClient : undefined);
+  const title = client && !client.home ? client.title + ' · conversations.now' : 'conversations.now';
   return {
     title,
-    shareTitle: path === '/' ? 'Put your brand in iMessage' : title,
+    shareTitle: client?.shareTitle ?? title,
     description: preview?.description ?? (initial && path === '/directory' ? homeDescription : 'Explore conversations from creators and brands.'),
     image: preview ? origin + preview.image : null,
     icon: client?.icon ?? '/assets/now-favicon.png',

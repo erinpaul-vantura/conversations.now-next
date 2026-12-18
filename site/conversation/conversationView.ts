@@ -1,6 +1,6 @@
-import { clientPath } from '../clients';
+import { clientById, clientPath } from '../clients';
 import type { Controller } from '../controller';
-import { bookingId, iconUrl, splitTitle, type Entry, type Content } from '../content';
+import { iconUrl, splitTitle, type Entry, type Content } from '../content';
 import type { SidebarModel } from '../directory/sidebarMotion';
 import type { Layout } from '../shell/viewport';
 
@@ -12,8 +12,8 @@ export class ConversationView {
     const isSaved = this.app.state.saved.includes(e.id);
     return {
       ...this.app.menus.control('plus'),
-      // Booking offers Share only. Save and About belong to companions.
-      showCompanionActions: e.id !== bookingId,
+      // Companions expose Save and About; non-companion clients (such as booking) offer Share only.
+      showCompanionActions: clientById(e.id)?.companionPages === true,
       saveFill: isSaved ? 'currentColor' : 'none',
       saveColor: isSaved ? 'var(--accent)' : 'var(--ink2)',
       openAbout: () => this.app.navigation.openCompanion(e.id, 'about'),
@@ -61,15 +61,18 @@ export class ConversationView {
     const { activeCard, hasBriefing, cardDisp, cardAnim, ...story } = this.app.playback.prepare(e);
     const desktop = layout === 'desktop', tablet = layout === 'tablet';
     const start = () => this.app.messages.start(e);
-    const booking = e.id === bookingId,
-      cta = booking ? 'Book a call' : 'Get started',
-      ask = booking ? 'Ask anything' : 'Ask ' + e.title + ' anything';
+    const client = clientById(e.id);
+    const external = client?.handoff.kind === 'external';
+    const cta = client?.cta?.pill ?? e.flow.cta ?? 'Get started';
+    const ask = client?.cta?.ask ?? 'Ask ' + e.title + ' anything';
+    const openLabel = client?.cta?.openLabel ?? 'Open ' + e.title + ' in Messages';
+    const askLabel = client?.cta?.askLabel ?? ask + '. Opens Messages';
     // Top inset + avatar + title pill + space before the first bubble.
     const chatPadTop = tablet ? '136px' : '126px';
     return {
       desktop, title: e.title, mDetailRef: this.app.navigation.mDetailRef,
       header: {
-        desktop, toggle, start, ...splitTitle(e.title), img: iconUrl(data, e), openLabel: booking ? 'Book a call with ' + e.title : 'Open ' + e.title + ' in Messages',
+        desktop, toggle, start, ...splitTitle(e.title), img: iconUrl(data, e), openLabel,
         actions: this.actions(e), ...this.app.header.view(), cta, pillTitle: desktop ? cta : '', back: this.app.navigation.back, backAria: 'Back to ' + category,
         hdrCols: layout === 'mobile' ? '44px minmax(0,1fr) 44px' : '96px minmax(0,1fr) 96px',
         mHdrTop: layout === 'mobile' ? '12px' : '16px', mHdrX: tablet ? '24px' : '14px', mIcon: tablet ? '62px' : '56px',
@@ -82,13 +85,13 @@ export class ConversationView {
           ...this.app.cards.view(e, activeCard, layout),
         },
         bubbleTap: (ev: React.MouseEvent) => {
-          if (booking || (ev.target instanceof Element && ev.target.closest('a'))) return;
+          if (external || (ev.target instanceof Element && ev.target.closest('a'))) return;
           const sel = window.getSelection && window.getSelection();
           if (sel && String(sel).length) return;
           this.app.messages.start(e);
         },
       },
-      composer: { desktop, start, ask, askLabel: booking ? ask : ask + '. Opens Messages', ...this.app.header.composer(), chatX: tablet ? '16px' : '12px', footPb: tablet ? '10px' : '18px' },
+      composer: { desktop, start, ask, askLabel, ...this.app.header.composer(), chatX: tablet ? '16px' : '12px', footPb: tablet ? '10px' : '18px' },
     };
   }
 }

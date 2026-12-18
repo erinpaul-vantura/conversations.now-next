@@ -15,9 +15,10 @@ npm run lint
 - `app/globals.css` holds the theme tokens, keyframes and hover/focus rules.
 - `site/controller.ts` is the single state owner. Feature modules in `site/*/` take the owner and own their own timers and observers. Components receive typed props from those modules.
 - `site/routes.ts` handles address-bar routing. In-app navigation uses the History API directly, so panels open without remounting the app or restarting animations.
-- `site/clients.ts` supplies the client IDs, metadata, preloads, startup colors and messaging settings. The booking ID owns `/` and opens Cal.com. Live Wide remains the default for legacy links.
+- `site/clients.ts` is the single registry for every client's identity, assets, capabilities (`companionPages`, `handoff`, `messagingEnabled`, `widget`), and route integrations (aliases, external CTA shortcuts, backend proxies).
+- `site/widgetAdapter.ts` and `widget/` derive each opt-in client's embeddable widget (`/<client>/widget.js`, `/<client>/widget`, `/<client>/t`, `/<client>/widget-flow.json`) from `site/clients.ts` and the client's shared content JSON.
 - `public/platform.json` holds the platform’s own pages, categories and featured IDs. Each client's own JSON supplies its entry, icons and optional mobile copy overrides.
-- `next.config.ts` holds redirects, the Live Wide assessment proxy and cache rules.
+- `next.config.ts` derives redirects, backend proxy rewrites and cache/embed headers from `site/clients.ts`.
 
 ## Add a standard client
 
@@ -37,8 +38,17 @@ Optional `meta` rows use `label`, `value` and optional `href`. Each optional `se
 
 For text-only conversations omit `flow.cards`, `flow.preloadCard` and branch `card` fields. To use a carousel, define a named deck in `flow.cards` and reference its key in a branch’s `card`. Set `flow.preloadCard` to a deck key to load that deck before the branch is selected. Booking uses the single Cal.com URL in `site/routes.ts`.
 
+## Embeddable widget (per-client opt-in)
+Clients that set `widget: { enabled: true, ... }` in `site/clients.ts` automatically expose:
+- `/<id>/widget.js` — ~9.5 KB Shadow DOM floating launcher + mobile drag drawer (`<script async src="https://www.conversations.now/<id>/widget.js"></script>`).
+- `/<id>/widget` — lightweight iframe runner (lazily mounted on click).
+- `/<id>/t` — client-scoped phone QR trampoline and in-app browser handoff page.
+- `/<id>/widget-flow.json` — Valibot-validated flow JSON derived directly from `public/<id>/content*.json` and gated by `messagingEnabled`.
+
+Clients without `widget.enabled` (such as `conversations-now`) return 404 on widget routes.
+
 ## Visual parity
 `parity/` compares this app with the original site screenshot-by-screenshot and by animation trace. It covers all routes at 390, 820 and 1440 widths, light and dark, with and without reduced motion, in Chromium and WebKit, plus the main interactions. See `parity/README.md`. Run it after any UI change that is meant to look the same.
 
 ## Messaging launch
-Messaging defaults to off per client. Live Wide requires `NEXT_PUBLIC_LIVE_WIDE_MESSAGING=verified`. Set this in Vercel for Production before switching over. The Vite site's `VITE_LIVE_WIDE_MESSAGING` is not read. To enable it, set `entry.messaging.destination` (E.164) and `entry.messaging.verified: true` in the content file. For another client, use its own explicit public build flag in `messagingEnabled`. Fictional 555-01xx numbers are always rejected. Check iOS/Android prefill and the desktop QR code on real devices before launch.
+Messaging defaults to off per client. Add verified client slugs to `NEXT_PUBLIC_VERIFIED_CLIENTS` (comma-separated, e.g. `live-wide,acme`). For backwards compatibility, `NEXT_PUBLIC_LIVE_WIDE_MESSAGING=verified` also enables Live Wide. Set this in Vercel for Production before switching over. The Vite site's `VITE_LIVE_WIDE_MESSAGING` is not read. To enable it, set `entry.messaging.destination` (E.164) and `entry.messaging.verified: true` in the content file. Fictional 555-01xx numbers are always rejected. Both the full site and embeddable widget honor this gate. Check iOS/Android prefill and the desktop QR code on real devices before launch.

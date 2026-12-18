@@ -1,7 +1,7 @@
 import { clientById } from '../clients';
 import type { Controller } from '../controller';
 import { createRef } from 'react';
-import { type Entry, type Content, iconUrl, bookingId, wallpaperStyle } from '../content';
+import { type Entry, type Content, iconUrl, wallpaperStyle } from '../content';
 import { qrImage } from './qr';
 
 export class Messages {
@@ -46,9 +46,10 @@ export class Messages {
     } catch {}
   }
   start(e: Entry, phrase?: string) {
-    // Every booking action (header, composer, final reply) books a call instead of opening Messages.
-    if (e.id === bookingId) {
-      this.app.routes.openBooking();
+    const client = clientById(e.id);
+    // Clients with external handoff (e.g. Cal.com booking) open their configured URL instead of Messages.
+    if (client?.handoff.kind === 'external') {
+      this.app.routes.openExternal(client.handoff.url, client.handoff.forwardUtm);
       return;
     }
     const now = performance.now();
