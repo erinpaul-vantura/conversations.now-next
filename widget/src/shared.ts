@@ -1,6 +1,6 @@
 import { flowId, parseFlow, type Ending } from './flow';
 
-export type WidgetRuntimeConfig = {
+type WidgetRuntimeConfig = {
   id: string;
   flowUrl: string;
   targetUrl?: string;

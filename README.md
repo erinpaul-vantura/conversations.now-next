@@ -36,7 +36,7 @@ Each standard client supplies four complete documents in `entry.companion.drafts
 
 Optional `meta` rows use `label`, `value` and optional `href`. Each optional `sections` item has a heading `h` and paragraphs `p`. No template variables or prescribed policy sections are needed. The check verifies structure and placeholders, not legal accuracy.
 
-For text-only conversations omit `flow.cards`, `flow.preloadCard` and branch `card` fields. To use a carousel, define a named deck in `flow.cards` and reference its key in a branch’s `card`. Set `flow.preloadCard` to a deck key to load that deck before the branch is selected. Booking uses the single Cal.com URL in `site/routes.ts`.
+For text-only conversations omit `flow.cards`, `flow.preloadCard` and branch `card` fields. To use a carousel, define a named deck in `flow.cards` and reference its key in a branch’s `card`. Set `flow.preloadCard` to a deck key to load that deck before the branch is selected. External booking URLs are configured on each client's `handoff` entry in `site/clients.ts`.
 
 ## Embeddable widget (per-client opt-in)
 Clients that set `widget: { enabled: true, ... }` in `site/clients.ts` automatically expose:

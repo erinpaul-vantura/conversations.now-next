@@ -33,7 +33,7 @@ type RoutePanel = {
   infoPage?: string;
 };
 
-export function resolveInitialRoute(path: string): RoutePanel | null {
+function resolveInitialRoute(path: string): RoutePanel | null {
   path = path.replace(/\/$/, '') || '/';
   if (path === directory) return { selId: null, dirView: true };
   if (path === directoryAlias && homeClient) return { selId: homeClient.id, dirView: false };

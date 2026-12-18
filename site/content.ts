@@ -1,5 +1,4 @@
 import { bookingId, clients } from './clients';
-export { bookingId } from './clients';
 import type { CSSProperties } from 'react';
 
 export type Variables = CSSProperties & { [key: `--${string}`]: string | number };
@@ -37,7 +36,7 @@ export type Content = {
   };
 };
 
-const keepLastWords = new Set(['opener', 'reply', 'after', 'pitch', 'addLine', 'ack', 'cta']);
+const keepLastWords = new Set(['opener', 'reply', 'after', 'cta']);
 
 // The copy and asset paths are resolved once, at fetch time, even on subsequent resizes.
 function normalize(value: unknown, root: string, copy: Record<string, string>, flow = false, join = false): unknown {

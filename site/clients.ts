@@ -153,7 +153,6 @@ if (homeCount > 1) throw new Error('At most one client may own the homepage');
 export const homeClient = clients.find(c => c.home);
 export const defaultClient = clients.find(c => c.defaultFallback) ?? clients.find(c => !c.home) ?? clients[0];
 export const bookingId = homeClient?.id ?? 'conversations-now';
-export const defaultClientId = defaultClient.id;
 
 export const clientPath = (id: string) => (clientById(id)?.home ? '/' : '/' + id);
 export const clientById = (id?: string | null) => clients.find(client => client.id === id);

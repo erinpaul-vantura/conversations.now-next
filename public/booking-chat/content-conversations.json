@@ -8,13 +8,11 @@
     "iconKey": "conversations-now",
     "description": "Put your brand in iMessage. See what a companion in Messages could do for you, then book a call with our team.",
     "shortDescription": "Put your brand in iMessage",
-    "notification": "Put your brand in iMessage",
     "wallpaper": {
       "src": "assets/backgrounds/conversations-now.jpg",
       "tint": "rgba(6,14,35,0.26)",
       "side": "rgba(8,18,44,0.5)",
       "react": "rgb(28,62,128)",
-      "toast": "rgb(10,24,56)",
       "menu": "rgba(10,22,52,0.92)"
     },
     "flow": {
@@ -147,16 +145,10 @@
           "final": "Book a call"
         }
       ],
-      "cta": "Book a call",
-      "askPlaceholder": "Ask anything",
-      "phraseText": "{text}"
-    },
-    "companion": {
-      "purpose": "Helps you see what a companion in Messages could do for your brand, and book a call with our team.",
-      "brand": "conversations.now"
+      "cta": "Book a call"
     }
   },
   "icons": {
-    "conversations-now": { "initials": "CN", "tone": "blue", "src": "assets/icons/conversations-now.png" }
+    "conversations-now": { "src": "assets/icons/conversations-now.png" }
   }
 }
