@@ -1,7 +1,8 @@
 html,
 body { margin: 0; background: var(--vt-client-bg, #2a1812); height: 100%; }
 /* Fractional display scaling can leave 100vh a subpixel taller than the window; keep mobile directory document scrolling intact. */
-html:not(:has([data-vt-mobile-directory])) { scrollbar-width: none; }
+html:not(:has([data-vt-mobile-directory='light'], [data-vt-mobile-directory='dark'])) { scrollbar-width: none; }
+html:not(:has([data-vt-mobile-directory='light'], [data-vt-mobile-directory='dark']))::-webkit-scrollbar { display: none; }
 :root[data-vt-platform-shell] { color-scheme: light; --vt-home-boot-bg: #ffffff; }
 :root[data-vt-platform-shell][data-vt-boot-dark] { color-scheme: dark; --vt-home-boot-bg: #1e1e1e; }
 :root[data-vt-platform-shell],
