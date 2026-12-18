@@ -6,8 +6,7 @@
     "predev": "node widget/build.mjs",
     "dev": "next dev",
     "build:widget": "node widget/build.mjs",
-    "prebuild": "node widget/build.mjs && node parity/check-booking-content.mjs",
-    "build": "next build",
+    "build": "node widget/build.mjs && node parity/check-booking-content.mjs && next build",
     "start": "next start",
     "lint": "eslint"
   },
